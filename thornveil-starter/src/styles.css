@@ -63,20 +63,21 @@ button { font: inherit; }
 
 .title-art .main-menu .menu-button {
   min-height: 0;
-  border: 0;
-  border-radius: 50%;
-  color: transparent;
-  background: transparent;
-  box-shadow: none;
-  font-size: 0;
+  border: 1px solid rgba(177,168,163,.72);
+  border-radius: 2px;
+  color: #E0D8D2;
+  background: rgba(32,39,43,.88);
+  box-shadow: 0 4px 14px rgba(0,0,0,.55);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(10px, 1.15vw, 18px);
   outline: 0;
 }
 
 .title-art .main-menu .menu-button:hover,
 .title-art .main-menu .menu-button:focus-visible {
-  background: rgba(177,168,163,.08);
-  box-shadow: inset 0 0 28px rgba(177,168,163,.16), 0 0 12px rgba(177,168,163,.22);
-  outline: 1px solid rgba(223,211,203,.35);
+  background: #57252F;
+  box-shadow: 0 0 18px rgba(177,168,163,.28);
+  outline: 1px solid rgba(223,211,203,.55);
   outline-offset: 2px;
 }
 

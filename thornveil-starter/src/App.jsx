@@ -23,7 +23,7 @@ export default function App() {
       <div className="title-art">
         <div className="title-ui">
         <nav className="main-menu" aria-label="Main menu">
-          <button className="menu-button primary" onClick={() => { setPanel(''); setScreen('game'); }}>Play</button>
+          <button className="menu-button primary" onClick={() => { setPanel(''); setScreen('game'); }}>Play Realm I</button>
           <button className="menu-button" onClick={() => setPanel('story')}>Story</button>
           <button className="menu-button" onClick={() => setPanel('settings')}>Settings</button>
           <button className="menu-button" onClick={() => setPanel('credits')}>Credits</button>
