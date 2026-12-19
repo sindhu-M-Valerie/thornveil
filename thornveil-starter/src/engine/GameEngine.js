@@ -234,17 +234,20 @@ export class GameEngine {
       sourceWidth = 1080 * viewAspect;
       sourceX = (1920 - sourceWidth) / 2;
     }
-    ctx.drawImage(
+    const parallaxOffset = viewWidth > 0 ? -((this.cameraX * 0.12) % viewWidth) : 0;
+    const drawBackground = destinationX => ctx.drawImage(
       this.realmBackground,
       sourceX,
       sourceY,
       sourceWidth,
       sourceHeight,
-      -((this.cameraX * 0.12) % viewWidth),
+      destinationX,
       0,
       viewWidth,
       WORLD_HEIGHT,
     );
+    drawBackground(parallaxOffset);
+    drawBackground(parallaxOffset + viewWidth);
   }
 
   drawMidground(viewWidth) {
