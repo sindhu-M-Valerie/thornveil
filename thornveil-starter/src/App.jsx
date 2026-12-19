@@ -20,25 +20,21 @@ export default function App() {
 
   return <main className="app-shell">
     {screen === 'title' ? <section className="title-screen">
-      <div className="title-overlay" />
-      <div className="title-ui">
-        <p className="eyebrow">A GOTHIC FANTASY ADVENTURE</p>
-        <h1>THORNVEIL</h1>
-        <div className="ornament">❧ ✧ ❧</div>
-        <p className="tagline">A forgotten kingdom. A secret beneath the thorns.</p>
+      <div className="title-art">
+        <div className="title-ui">
         <nav className="main-menu" aria-label="Main menu">
           <button className="menu-button primary" onClick={() => { setPanel(''); setScreen('game'); }}>Play</button>
           <button className="menu-button" onClick={() => setPanel('story')}>Story</button>
-          <button className="menu-button" onClick={() => setPanel('realms')}>Realms</button>
+          <button className="menu-button" onClick={() => setPanel('settings')}>Settings</button>
           <button className="menu-button" onClick={() => setPanel('credits')}>Credits</button>
         </nav>
-        <p className="footer-note">THREE REALMS · ONE FORGOTTEN KINGDOM</p>
+        </div>
       </div>
       {panel && <div className="modal-backdrop" onMouseDown={() => setPanel('')}>
         <section className="modal" role="dialog" aria-modal="true" onMouseDown={e => e.stopPropagation()}>
           <button className="close" onClick={() => setPanel('')} aria-label="Close">×</button>
           {panel === 'story' && <><p className="eyebrow">THE OLD KINGDOM</p><h2>A kingdom reclaimed by thorns</h2><p>Beyond the ruined archways lies a kingdom lost to time. Its dungeons are silent, its fairy gardens forgotten, and an ancient guardian sleeps beneath the cathedral.</p><p>Follow the rose-marked paths, gather the relics, and uncover what waits at the heart of Thornveil.</p></>}
-          {panel === 'realms' && <><p className="eyebrow">THE THREE REALMS</p><h2>Choose your path</h2>{levels.map(l => <article className="realm-row" key={l.numeral}><span>{l.numeral}</span><div><h3>{l.title}</h3><p>{l.description}</p></div></article>)}</>}
+          {panel === 'settings' && <><p className="eyebrow">GAME OPTIONS</p><h2>Settings</h2><p>Use A / D or the Left / Right Arrow keys to move. Press Space, W or Up Arrow to jump.</p></>}
           {panel === 'credits' && <><p className="eyebrow">A WORLD IN THE MAKING</p><h2>THORNVEIL</h2><p>An independent gothic fantasy game project. Built with React, Vite and HTML Canvas.</p></>}
           <button className="menu-button primary modal-action" onClick={() => setPanel('')}>Return</button>
         </section>
