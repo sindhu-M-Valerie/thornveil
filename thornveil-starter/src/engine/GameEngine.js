@@ -58,12 +58,12 @@ export class GameEngine {
     this.checkpoint = 0;
     this.collected = new Set();
     this.state = 'playing';
-    this.levelBackground = new Image();
-    this.levelBackground.src = '/assets/kKHEviMNGKlkbVbobGFLYUo6qAKTlX_NSmDLR4bIBXBR-lW7AESkb8gJYncz7_ydVnH6oTrg8hYLjJtyUglq6tQymPFvL0ArOe3M0XbTrvjz06x-DtNpRj0IXU_xgwyQn1ftg9FQi9t4DoSvWqFO1WZWuG8pHMojA6NAldup5P__u5ZHBKAH9_e2gWrKn3mx.jpeg';
     this.levelReference = new Image();
     this.levelReference.src = '/assets/reference/levels/level-1-thorn-arch.webp';
     this.fairyReference = new Image();
     this.fairyReference.src = '/assets/reference/characters/fairy-concept.webp';
+    this.fairySide = new Image();
+    this.fairySide.src = '/assets/characters/fairy-side-placeholder.svg';
     this.petals = Array.from({ length: 56 }, (_, i) => ({
       x: (i * 97) % WORLD_WIDTH,
       y: (i * 53) % 540,
@@ -221,6 +221,15 @@ export class GameEngine {
     gradient.addColorStop(1, '#20272B');
     ctx.fillStyle = gradient;
     ctx.fillRect(-WORLD_WIDTH, 0, WORLD_WIDTH * 3, WORLD_HEIGHT);
+    if (this.levelReference.complete) {
+      ctx.save();
+      ctx.globalAlpha = 0.22;
+      const drift = (this.cameraX * 0.04) % 1024;
+      for (let x = -drift - 1024; x < viewWidth + 1024; x += 1024) {
+        ctx.drawImage(this.levelReference, x, -90, 1024, 1024);
+      }
+      ctx.restore();
+    }
 
     const moonX = viewWidth * 0.78 + Math.sin(this.elapsed * 0.08) * 18;
     const moon = ctx.createRadialGradient(moonX, 120, 12, moonX, 120, 150);
@@ -234,16 +243,25 @@ export class GameEngine {
     const ctx = this.ctx;
     if (this.levelReference.complete) {
       ctx.save();
-      ctx.globalAlpha = 0.72;
-      for (let x = -256; x < WORLD_WIDTH + 1024; x += 1024) {
-        ctx.drawImage(this.levelReference, 0, 152, 1024, 720, x, 0, 1024, 720);
-      }
+      ctx.globalAlpha = 0.34;
+      ctx.drawImage(this.levelReference, 260, 110, 980, 980);
+      ctx.globalAlpha = 0.22;
+      ctx.drawImage(this.levelReference, 1880, 150, 820, 820);
+      ctx.drawImage(this.levelReference, 3460, 110, 980, 980);
       ctx.restore();
     }
+
     ctx.save();
-    ctx.globalAlpha = 0.16;
-    ctx.fillStyle = '#20272B';
-    ctx.fillRect(0, 0, WORLD_WIDTH, WORLD_HEIGHT);
+    ctx.globalAlpha = 0.5;
+    ctx.fillStyle = '#292F2D';
+    for (let x = -80; x < WORLD_WIDTH + 100; x += 210) {
+      ctx.beginPath();
+      ctx.moveTo(x + 34, 590);
+      ctx.bezierCurveTo(x + 28, 470, x + 20, 370, x + 38, 280);
+      ctx.bezierCurveTo(x + 52, 390, x + 48, 480, x + 58, 590);
+      ctx.closePath();
+      ctx.fill();
+    }
     ctx.restore();
   }
 
@@ -262,28 +280,37 @@ export class GameEngine {
   drawPlatforms() {
     const ctx = this.ctx;
     platforms.forEach(platform => {
-      const gradient = ctx.createLinearGradient(0, platform.y, 0, platform.y + platform.height);
-      gradient.addColorStop(0, '#858789');
-      gradient.addColorStop(0.08, '#51494A');
-      gradient.addColorStop(1, '#20272B');
-      ctx.fillStyle = gradient;
+      const stone = ctx.createLinearGradient(0, platform.y, 0, platform.y + platform.height);
+      stone.addColorStop(0, '#858789');
+      stone.addColorStop(0.11, '#51494A');
+      stone.addColorStop(0.62, '#343B40');
+      stone.addColorStop(1, '#20272B');
+      ctx.fillStyle = stone;
       ctx.fillRect(platform.x, platform.y, platform.width, platform.height);
-      ctx.strokeStyle = 'rgba(177,168,163,.52)';
+      ctx.fillStyle = 'rgba(32,39,43,.32)';
+      for (let x = platform.x + 11; x < platform.x + platform.width; x += 47) {
+        ctx.fillRect(x, platform.y + 22 + ((x / 47) % 3) * 9, 2, Math.max(8, platform.height - 28));
+      }
+      ctx.strokeStyle = 'rgba(177,168,163,.48)';
       ctx.lineWidth = 3;
       ctx.beginPath();
       ctx.moveTo(platform.x, platform.y + 1);
       ctx.lineTo(platform.x + platform.width, platform.y + 1);
       ctx.stroke();
-      ctx.fillStyle = 'rgba(32,39,43,.55)';
-      for (let x = platform.x + 22; x < platform.x + platform.width - 14; x += 54) {
+      ctx.strokeStyle = 'rgba(32,39,43,.65)';
+      ctx.lineWidth = 1;
+      for (let y = platform.y + 28; y < platform.y + platform.height; y += 34) {
         ctx.beginPath();
-        ctx.moveTo(x, platform.y + 8);
-        ctx.lineTo(x + 28, platform.y + 8);
-        ctx.lineTo(x + 22, platform.y + 24);
-        ctx.lineTo(x + 4, platform.y + 24);
-        ctx.closePath();
-        ctx.fill();
+        ctx.moveTo(platform.x, y);
+        ctx.lineTo(platform.x + platform.width, y);
+        ctx.stroke();
       }
+      ctx.strokeStyle = '#292F2D';
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.moveTo(platform.x + 18, platform.y - 2);
+      ctx.bezierCurveTo(platform.x + 35, platform.y - 28, platform.x + 60, platform.y - 12, platform.x + 82, platform.y - 38);
+      ctx.stroke();
     });
   }
 
@@ -370,14 +397,8 @@ export class GameEngine {
     ctx.save();
     ctx.translate(player.x + player.width / 2, player.y + player.height / 2);
     ctx.scale(player.facing, 1);
-    if (this.fairyReference.complete) {
-      ctx.drawImage(this.fairyReference, 300, 25, 880, 960, -39, -46, 82, 89);
-    } else {
-      ctx.fillStyle = '#51494A';
-      ctx.beginPath();
-      ctx.ellipse(0, 8, 18, 34, 0, 0, Math.PI * 2);
-      ctx.fill();
-    }
+    if (this.fairySide.complete) ctx.drawImage(this.fairySide, -47, -58, 94, 115);
+    else if (this.fairyReference.complete) ctx.drawImage(this.fairyReference, 500, 0, 780, 1060, -47, -58, 94, 115);
     ctx.restore();
     ctx.globalAlpha = 1;
   }

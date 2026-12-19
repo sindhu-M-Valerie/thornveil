@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220">
+  <defs>
+    <linearGradient id="dress" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#343B40"/>
+      <stop offset=".55" stop-color="#20272B"/>
+      <stop offset="1" stop-color="#51494A"/>
+    </linearGradient>
+    <linearGradient id="hair" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#D0CBC7"/>
+      <stop offset=".5" stop-color="#858789"/>
+      <stop offset="1" stop-color="#51494A"/>
+    </linearGradient>
+    <radialGradient id="wing" cx=".35" cy=".35">
+      <stop offset="0" stop-color="#858789" stop-opacity=".7"/>
+      <stop offset=".65" stop-color="#343B40" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#20272B" stop-opacity=".18"/>
+    </radialGradient>
+  </defs>
+  <g opacity=".9" fill="url(#wing)" stroke="#858789" stroke-opacity=".6" stroke-width="2">
+    <path d="M82 87C48 54 15 55 7 91c24-11 49 3 74 34z"/>
+    <path d="M80 93C43 82 20 103 19 139c25-17 48-10 66 2z"/>
+  </g>
+  <g fill="none" stroke="#858789" stroke-opacity=".55" stroke-width="1.2">
+    <path d="M81 87Q43 76 7 91M79 93Q48 97 19 139"/>
+    <path d="M75 96Q40 62 9 90M73 101Q39 99 20 137"/>
+  </g>
+  <path d="M89 75c10 2 16 12 13 23l-11 8-15-10 3-16z" fill="#B1A8A3"/>
+  <path d="M88 46c20 2 31 18 28 38-3 20-19 31-34 25-16-7-22-27-13-43 5-11 10-17 19-20z" fill="#858789"/>
+  <path d="M78 42c25-7 45 10 43 38 12 25 20 47 14 73-18-20-30-43-32-70-8 21-19 38-31 52 5-29 4-55 6-93z" fill="url(#hair)" stroke="#51494A" stroke-width="2"/>
+  <path d="M69 89c-10 19-15 43-5 66l33 2c12-23 8-50-8-69z" fill="url(#dress)" stroke="#858789" stroke-opacity=".55" stroke-width="2"/>
+  <path d="M64 104c-18 15-26 36-27 64l17 4 15-47z" fill="#343B40" stroke="#858789" stroke-opacity=".45"/>
+  <path d="M91 112c18 11 29 29 34 52l-18 8-24-48z" fill="#292F2D" stroke="#858789" stroke-opacity=".45"/>
+  <path d="M66 155c-8 21-12 39-8 52l19 1 10-50zM94 154l13 54 17-3-3-58z" fill="#20272B"/>
+  <path d="M58 205h22l-3 8H53zM107 205h17l8 8h-24z" fill="#343B40"/>
+  <g fill="#702F3A" stroke="#57252F" stroke-width="2">
+    <circle cx="82" cy="48" r="8"/>
+    <circle cx="74" cy="51" r="7"/>
+    <circle cx="90" cy="55" r="7"/>
+  </g>
+  <g fill="none" stroke="#858789" stroke-opacity=".45">
+    <path d="M65 118q22 10 35 0M62 130q27 14 43 2M60 143q31 16 49 3"/>
+  </g>
+</svg>
