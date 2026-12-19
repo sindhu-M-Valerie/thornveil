@@ -1,43 +1,73 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220">
   <defs>
-    <linearGradient id="dress" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#343B40"/>
-      <stop offset=".55" stop-color="#20272B"/>
-      <stop offset="1" stop-color="#51494A"/>
+    <linearGradient id="hair" x1=".15" y1=".1" x2=".85" y2=".9">
+      <stop offset="0" stop-color="#dedbd7"/>
+      <stop offset=".28" stop-color="#aaa9a8"/>
+      <stop offset=".7" stop-color="#77787a"/>
+      <stop offset="1" stop-color="#51494a"/>
     </linearGradient>
-    <linearGradient id="hair" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#D0CBC7"/>
-      <stop offset=".5" stop-color="#858789"/>
-      <stop offset="1" stop-color="#51494A"/>
+    <linearGradient id="dress" x1=".15" y1="0" x2=".8" y2="1">
+      <stop offset="0" stop-color="#51494a"/>
+      <stop offset=".38" stop-color="#343b40"/>
+      <stop offset="1" stop-color="#20272b"/>
     </linearGradient>
-    <radialGradient id="wing" cx=".35" cy=".35">
-      <stop offset="0" stop-color="#858789" stop-opacity=".7"/>
-      <stop offset=".65" stop-color="#343B40" stop-opacity=".42"/>
-      <stop offset="1" stop-color="#20272B" stop-opacity=".18"/>
-    </radialGradient>
+    <linearGradient id="wing" x1=".1" y1=".2" x2=".9" y2=".8">
+      <stop offset="0" stop-color="#b1a8a3" stop-opacity=".58"/>
+      <stop offset=".45" stop-color="#858789" stop-opacity=".36"/>
+      <stop offset="1" stop-color="#343b40" stop-opacity=".16"/>
+    </linearGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="1.2"/>
+    </filter>
   </defs>
-  <g opacity=".9" fill="url(#wing)" stroke="#858789" stroke-opacity=".6" stroke-width="2">
-    <path d="M82 87C48 54 15 55 7 91c24-11 49 3 74 34z"/>
-    <path d="M80 93C43 82 20 103 19 139c25-17 48-10 66 2z"/>
+
+  <!-- translucent veined wings -->
+  <g fill="url(#wing)" stroke="#858789" stroke-opacity=".72" stroke-width="1.3">
+    <path d="M92 95C71 64 34 47 15 67c-9 10 0 31 23 39 17 6 35 3 54-11z"/>
+    <path d="M90 109C58 89 25 93 15 116c-5 13 9 27 31 27 19 0 34-9 48-25z"/>
   </g>
-  <g fill="none" stroke="#858789" stroke-opacity=".55" stroke-width="1.2">
-    <path d="M81 87Q43 76 7 91M79 93Q48 97 19 139"/>
-    <path d="M75 96Q40 62 9 90M73 101Q39 99 20 137"/>
+  <g fill="none" stroke="#b1a8a3" stroke-opacity=".62" stroke-width="1">
+    <path d="M91 93C67 79 43 67 16 68M91 96C67 82 48 75 31 70"/>
+    <path d="M89 108C64 105 43 108 16 116M88 111C65 119 45 131 46 142"/>
+    <path d="M67 83l-8-18M59 91l-24-7M54 105l-28 7M69 120l-22 17"/>
   </g>
-  <path d="M89 75c10 2 16 12 13 23l-11 8-15-10 3-16z" fill="#B1A8A3"/>
-  <path d="M88 46c20 2 31 18 28 38-3 20-19 31-34 25-16-7-22-27-13-43 5-11 10-17 19-20z" fill="#858789"/>
-  <path d="M78 42c25-7 45 10 43 38 12 25 20 47 14 73-18-20-30-43-32-70-8 21-19 38-31 52 5-29 4-55 6-93z" fill="url(#hair)" stroke="#51494A" stroke-width="2"/>
-  <path d="M69 89c-10 19-15 43-5 66l33 2c12-23 8-50-8-69z" fill="url(#dress)" stroke="#858789" stroke-opacity=".55" stroke-width="2"/>
-  <path d="M64 104c-18 15-26 36-27 64l17 4 15-47z" fill="#343B40" stroke="#858789" stroke-opacity=".45"/>
-  <path d="M91 112c18 11 29 29 34 52l-18 8-24-48z" fill="#292F2D" stroke="#858789" stroke-opacity=".45"/>
-  <path d="M66 155c-8 21-12 39-8 52l19 1 10-50zM94 154l13 54 17-3-3-58z" fill="#20272B"/>
-  <path d="M58 205h22l-3 8H53zM107 205h17l8 8h-24z" fill="#343B40"/>
-  <g fill="#702F3A" stroke="#57252F" stroke-width="2">
-    <circle cx="82" cy="48" r="8"/>
-    <circle cx="74" cy="51" r="7"/>
-    <circle cx="90" cy="55" r="7"/>
+
+  <!-- hair mass behind face -->
+  <path d="M108 42c28 6 39 27 34 56-3 20 5 44 21 68-22-8-39-22-48-43-9 26-24 45-43 58 7-31 8-59 1-85-6-24 9-49 35-54z"
+        fill="url(#hair)" stroke="#858789" stroke-width="1.4"/>
+  <path d="M113 49c19 10 27 29 23 50-5 24 2 43 15 61M108 53c13 18 18 41 12 65M101 56c9 20 10 43 3 67"
+        fill="none" stroke="#51494a" stroke-opacity=".72" stroke-width="2"/>
+  <path d="M126 79c10 5 17 16 16 29M119 91c13 11 20 27 18 48"
+        fill="none" stroke="#dedbd7" stroke-opacity=".48" stroke-width="1.4"/>
+
+  <!-- profile face and neck -->
+  <path d="M93 48c18-7 33 4 34 22 1 12-5 22-16 30l-2 22-24-6 5-25c-9-12-7-32 3-43z" fill="#b1a8a3"/>
+  <path d="M122 67c9 3 15 9 14 17-1 7-7 11-16 12 3-10 3-18 2-29z" fill="#858789"/>
+  <path d="M133 85l10 5-8 5" fill="#858789"/>
+  <path d="M126 73c4 1 7 3 9 6" fill="none" stroke="#343b40" stroke-width="1.4"/>
+  <path d="M131 83c-3 2-7 2-10 1" fill="none" stroke="#343b40" stroke-width="1"/>
+  <path d="M129 93c-3 2-6 2-9 1" fill="none" stroke="#702f3a" stroke-width="1.2"/>
+
+  <!-- hairline and rose ornaments -->
+  <path d="M91 53c13-14 32-10 40 5-11-4-24-2-39 8z" fill="url(#hair)" stroke="#858789" stroke-width="1"/>
+  <g fill="#702f3a" stroke="#57252f" stroke-width="1.5">
+    <path d="M96 45c7-8 17-7 20 2-8-2-14 0-20 7z"/>
+    <path d="M109 43c8-6 16-2 16 6-6-3-11-2-16 2z"/>
+    <path d="M101 53c7-5 15-3 17 5-7-1-12 1-17 5z"/>
   </g>
-  <g fill="none" stroke="#858789" stroke-opacity=".45">
-    <path d="M65 118q22 10 35 0M62 130q27 14 43 2M60 143q31 16 49 3"/>
+
+  <!-- dress and skirt -->
+  <path d="M91 116c13 2 23 10 27 23l-11 20-7 30-42-2 15-34 2-28z" fill="url(#dress)" stroke="#858789" stroke-opacity=".7" stroke-width="1.5"/>
+  <path d="M75 121c-17 12-27 31-31 55 18-8 35-9 56-3l9-46z" fill="#343b40" stroke="#858789" stroke-opacity=".55" stroke-width="1.4"/>
+  <path d="M57 187c21-8 43-8 65 1l10 22H44z" fill="#20272b" stroke="#858789" stroke-opacity=".55" stroke-width="1.5"/>
+  <path d="M57 187c20 7 45 7 65 1M68 180c17 5 34 5 51 1"
+        fill="none" stroke="#858789" stroke-opacity=".58" stroke-width="1"/>
+  <g fill="none" stroke="#858789" stroke-opacity=".32" stroke-width=".8">
+    <path d="M74 130q12 8 24-1M70 141q18 10 32 0M65 153q23 10 40 0M61 166q27 10 48-1"/>
   </g>
+
+  <!-- arms, hands and legs -->
+  <path d="M91 127c-12 9-19 21-22 35l8 5c8-13 17-22 27-28z" fill="#343b40" stroke="#858789" stroke-opacity=".6"/>
+  <path d="M68 160c-5 5-7 11-5 17 3 4 8 2 12-3z" fill="#b1a8a3"/>
+  <path d="M58 209h25l-3 8H49zM102 209h24l7 8H98z" fill="#343b40" stroke="#858789" stroke-opacity=".5"/>
 </svg>
