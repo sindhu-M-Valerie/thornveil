@@ -60,6 +60,8 @@ export class GameEngine {
     this.state = 'playing';
     this.levelReference = new Image();
     this.levelReference.src = '/assets/reference/levels/level-1-thorn-arch.webp';
+    this.realmBackground = new Image();
+    this.realmBackground.src = '/assets/RX2cmBmN0K8ByroHJDNcqg8ClTOr8V_jGDd-J4UFPWD6aZ00lZCd0xbOVyE7DojuXWWIyMgmngwrDFuXRpVC4EncI0wLy4tVX57BGaWhiscW2lenDoFZ9M_9611hWygFhIK9-L02b-75aVAIMQ4KMbrkWIkDkXoXDdsprH21_SDN-VSSwEjBfsFZJvy8B4vE.jpeg';
     this.fairyReference = new Image();
     this.fairyReference.src = '/assets/reference/characters/fairy-concept.webp';
     this.fairySide = new Image();
@@ -216,32 +218,18 @@ export class GameEngine {
 
   drawSky(viewWidth) {
     const ctx = this.ctx;
-    const gradient = ctx.createLinearGradient(0, 0, 0, WORLD_HEIGHT);
-    gradient.addColorStop(0, '#20272B');
-    gradient.addColorStop(0.58, '#343B40');
-    gradient.addColorStop(1, '#20272B');
-    ctx.fillStyle = gradient;
-    ctx.fillRect(-WORLD_WIDTH, 0, WORLD_WIDTH * 3, WORLD_HEIGHT);
-    ctx.save();
-    ctx.translate(-(this.cameraX * 0.12), 0);
     ctx.fillStyle = '#20272B';
-    for (let x = -500; x < viewWidth + 900; x += 420) {
-      ctx.beginPath();
-      ctx.moveTo(x, 590);
-      ctx.lineTo(x + 55, 300);
-      ctx.lineTo(x + 95, 300);
-      ctx.lineTo(x + 145, 590);
-      ctx.closePath();
-      ctx.fill();
+    ctx.fillRect(0, 0, viewWidth, WORLD_HEIGHT);
+    if (!this.realmBackground.complete) return;
+    const backgroundHeight = WORLD_HEIGHT;
+    const backgroundWidth = backgroundHeight * (1920 / 1080);
+    const scroll = -(this.cameraX * 0.12) % backgroundWidth;
+    ctx.save();
+    ctx.globalAlpha = 1;
+    for (let x = scroll - backgroundWidth; x < viewWidth + backgroundWidth; x += backgroundWidth) {
+      ctx.drawImage(this.realmBackground, x, 0, backgroundWidth, backgroundHeight);
     }
     ctx.restore();
-
-    const moonX = viewWidth * 0.78 + Math.sin(this.elapsed * 0.08) * 18 - this.cameraX * 0.05;
-    const moon = ctx.createRadialGradient(moonX, 120, 12, moonX, 120, 170);
-    moon.addColorStop(0, 'rgba(177,168,163,.28)');
-    moon.addColorStop(1, 'rgba(177,168,163,0)');
-    ctx.fillStyle = moon;
-    ctx.fillRect(moonX - 180, -50, 360, 350);
   }
 
   drawMidground(viewWidth) {
@@ -250,23 +238,9 @@ export class GameEngine {
       ctx.save();
       ctx.translate(-(this.cameraX * 0.72));
       ctx.globalAlpha = 0.82;
-      ctx.drawImage(this.levelReference, 260, -70, 760, 760);
+      ctx.drawImage(this.levelReference, 260, -20, 640, 640);
       ctx.restore();
     }
-
-    ctx.save();
-    ctx.translate(-(this.cameraX * 0.48));
-    ctx.globalAlpha = 0.72;
-    ctx.fillStyle = '#292F2D';
-    for (let x = -300; x < viewWidth + 900; x += 260) {
-      ctx.beginPath();
-      ctx.moveTo(x, 590);
-      ctx.quadraticCurveTo(x + 35, 410, x + 64, 590);
-      ctx.quadraticCurveTo(x + 85, 350, x + 118, 590);
-      ctx.closePath();
-      ctx.fill();
-    }
-    ctx.restore();
   }
 
   drawForeground() {
