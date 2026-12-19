@@ -221,15 +221,30 @@ export class GameEngine {
     ctx.fillStyle = '#20272B';
     ctx.fillRect(0, 0, viewWidth, WORLD_HEIGHT);
     if (!this.realmBackground.complete) return;
-    const backgroundHeight = WORLD_HEIGHT;
-    const backgroundWidth = backgroundHeight * (1920 / 1080);
-    const scroll = -(this.cameraX * 0.12) % backgroundWidth;
-    ctx.save();
-    ctx.globalAlpha = 1;
-    for (let x = scroll - backgroundWidth; x < viewWidth + backgroundWidth; x += backgroundWidth) {
-      ctx.drawImage(this.realmBackground, x, 0, backgroundWidth, backgroundHeight);
+    const sourceAspect = 1920 / 1080;
+    const viewAspect = viewWidth / WORLD_HEIGHT;
+    let sourceWidth = 1920;
+    let sourceHeight = 1080;
+    let sourceX = 0;
+    let sourceY = 0;
+    if (viewAspect > sourceAspect) {
+      sourceHeight = 1920 / viewAspect;
+      sourceY = (1080 - sourceHeight) / 2;
+    } else {
+      sourceWidth = 1080 * viewAspect;
+      sourceX = (1920 - sourceWidth) / 2;
     }
-    ctx.restore();
+    ctx.drawImage(
+      this.realmBackground,
+      sourceX,
+      sourceY,
+      sourceWidth,
+      sourceHeight,
+      -((this.cameraX * 0.12) % viewWidth),
+      0,
+      viewWidth,
+      WORLD_HEIGHT,
+    );
   }
 
   drawMidground(viewWidth) {
