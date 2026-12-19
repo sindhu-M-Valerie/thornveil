@@ -64,6 +64,8 @@ export class GameEngine {
     this.fairyReference.src = '/assets/reference/characters/fairy-concept.webp';
     this.fairySide = new Image();
     this.fairySide.src = '/assets/characters/fairy-side-placeholder.svg';
+    this.roseSprite = new Image();
+    this.roseSprite.src = '/assets/effects/falling-rose.png';
     this.petals = Array.from({ length: 56 }, (_, i) => ({
       x: (i * 97) % WORLD_WIDTH,
       y: (i * 53) % 540,
@@ -382,10 +384,16 @@ export class GameEngine {
       ctx.save();
       ctx.translate(x, y);
       ctx.rotate(Math.sin(this.elapsed * 1.4 + petal.phase));
-      ctx.fillStyle = 'rgba(112,47,58,.72)';
-      ctx.beginPath();
-      ctx.ellipse(0, 0, petal.size * 1.8, petal.size, 0.5, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.globalAlpha = 0.62 + (petal.size % 3) * 0.1;
+      if (this.roseSprite.complete) {
+        const size = 18 + petal.size * 2.8;
+        ctx.drawImage(this.roseSprite, -size / 2, -size / 2, size, size);
+      } else {
+        ctx.fillStyle = '#702F3A';
+        ctx.beginPath();
+        ctx.arc(0, 0, petal.size * 1.8, 0, Math.PI * 2);
+        ctx.fill();
+      }
       ctx.restore();
     });
   }
