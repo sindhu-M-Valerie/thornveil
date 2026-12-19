@@ -60,6 +60,10 @@ export class GameEngine {
     this.state = 'playing';
     this.levelBackground = new Image();
     this.levelBackground.src = '/assets/kKHEviMNGKlkbVbobGFLYUo6qAKTlX_NSmDLR4bIBXBR-lW7AESkb8gJYncz7_ydVnH6oTrg8hYLjJtyUglq6tQymPFvL0ArOe3M0XbTrvjz06x-DtNpRj0IXU_xgwyQn1ftg9FQi9t4DoSvWqFO1WZWuG8pHMojA6NAldup5P__u5ZHBKAH9_e2gWrKn3mx.jpeg';
+    this.levelReference = new Image();
+    this.levelReference.src = '/assets/reference/levels/level-1-thorn-arch.webp';
+    this.fairyReference = new Image();
+    this.fairyReference.src = '/assets/reference/characters/fairy-concept.webp';
     this.petals = Array.from({ length: 56 }, (_, i) => ({
       x: (i * 97) % WORLD_WIDTH,
       y: (i * 53) % 540,
@@ -228,29 +232,19 @@ export class GameEngine {
 
   drawParallaxRuins() {
     const ctx = this.ctx;
+    if (this.levelReference.complete) {
+      ctx.save();
+      ctx.globalAlpha = 0.72;
+      for (let x = -256; x < WORLD_WIDTH + 1024; x += 1024) {
+        ctx.drawImage(this.levelReference, 0, 152, 1024, 720, x, 0, 1024, 720);
+      }
+      ctx.restore();
+    }
     ctx.save();
-    ctx.translate(-this.cameraX * 0.12, 0);
+    ctx.globalAlpha = 0.16;
     ctx.fillStyle = '#20272B';
-    for (let x = -400; x < WORLD_WIDTH + 1000; x += 520) {
-      ctx.beginPath();
-      ctx.moveTo(x, 590);
-      ctx.lineTo(x + 40, 230);
-      ctx.lineTo(x + 150, 230);
-      ctx.lineTo(x + 210, 590);
-      ctx.closePath();
-      ctx.fill();
-      ctx.fillStyle = '#343B40';
-      ctx.fillRect(x + 70, 310, 66, 280);
-      ctx.fillStyle = '#20272B';
-    }
+    ctx.fillRect(0, 0, WORLD_WIDTH, WORLD_HEIGHT);
     ctx.restore();
-
-    if (this.levelBackground.complete) {
-      ctx.globalAlpha = 0.25;
-      ctx.drawImage(this.levelBackground, 0, 90, 1024, 500);
-      ctx.drawImage(this.levelBackground, 1024, 90, 1024, 500);
-      ctx.globalAlpha = 1;
-    }
   }
 
   drawAreaMarkers() {
@@ -270,16 +264,25 @@ export class GameEngine {
     platforms.forEach(platform => {
       const gradient = ctx.createLinearGradient(0, platform.y, 0, platform.y + platform.height);
       gradient.addColorStop(0, '#858789');
-      gradient.addColorStop(0.16, '#51494A');
+      gradient.addColorStop(0.08, '#51494A');
       gradient.addColorStop(1, '#20272B');
       ctx.fillStyle = gradient;
       ctx.fillRect(platform.x, platform.y, platform.width, platform.height);
-      ctx.strokeStyle = 'rgba(177,168,163,.38)';
-      ctx.lineWidth = 2;
-      ctx.strokeRect(platform.x, platform.y, platform.width, Math.min(platform.height, 28));
-      ctx.fillStyle = '#292F2D';
-      for (let x = platform.x + 18; x < platform.x + platform.width - 8; x += 46) {
-        ctx.fillRect(x, platform.y - 5, 3, 12);
+      ctx.strokeStyle = 'rgba(177,168,163,.52)';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(platform.x, platform.y + 1);
+      ctx.lineTo(platform.x + platform.width, platform.y + 1);
+      ctx.stroke();
+      ctx.fillStyle = 'rgba(32,39,43,.55)';
+      for (let x = platform.x + 22; x < platform.x + platform.width - 14; x += 54) {
+        ctx.beginPath();
+        ctx.moveTo(x, platform.y + 8);
+        ctx.lineTo(x + 28, platform.y + 8);
+        ctx.lineTo(x + 22, platform.y + 24);
+        ctx.lineTo(x + 4, platform.y + 24);
+        ctx.closePath();
+        ctx.fill();
       }
     });
   }
@@ -367,45 +370,14 @@ export class GameEngine {
     ctx.save();
     ctx.translate(player.x + player.width / 2, player.y + player.height / 2);
     ctx.scale(player.facing, 1);
-
-    ctx.fillStyle = 'rgba(177,168,163,.12)';
-    ctx.strokeStyle = '#858789';
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.ellipse(-20, 0, 22, 9, -0.55, 0, Math.PI * 2);
-    ctx.ellipse(20, 0, 22, 9, 0.55, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
-
-    ctx.fillStyle = '#51494A';
-    ctx.beginPath();
-    ctx.moveTo(-13, 5);
-    ctx.quadraticCurveTo(-20, 38, 0, 42);
-    ctx.quadraticCurveTo(20, 38, 13, 5);
-    ctx.closePath();
-    ctx.fill();
-    ctx.strokeStyle = '#702F3A';
-    ctx.beginPath();
-    ctx.moveTo(-7, 22);
-    ctx.quadraticCurveTo(0, 28, 7, 22);
-    ctx.stroke();
-
-    ctx.fillStyle = '#B1A8A3';
-    ctx.beginPath();
-    ctx.arc(0, -20, 11, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = '#858789';
-    ctx.beginPath();
-    ctx.moveTo(-12, -17);
-    ctx.quadraticCurveTo(-18, -38, -5, -48);
-    ctx.quadraticCurveTo(12, -43, 12, -18);
-    ctx.quadraticCurveTo(5, -27, -12, -17);
-    ctx.fill();
-    ctx.fillStyle = '#702F3A';
-    ctx.beginPath();
-    ctx.arc(-7, -43, 4, 0, Math.PI * 2);
-    ctx.arc(2, -47, 4, 0, Math.PI * 2);
-    ctx.fill();
+    if (this.fairyReference.complete) {
+      ctx.drawImage(this.fairyReference, 300, 25, 880, 960, -39, -46, 82, 89);
+    } else {
+      ctx.fillStyle = '#51494A';
+      ctx.beginPath();
+      ctx.ellipse(0, 8, 18, 34, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
     ctx.restore();
     ctx.globalAlpha = 1;
   }
