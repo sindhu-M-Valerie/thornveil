@@ -1,10 +1,10 @@
 export const GRAVITY = 1750;
 export const MOVE_SPEED = 260;
 export const JUMP_VELOCITY = -675;
-export const WORLD_WIDTH = 2600;
+export const WORLD_WIDTH = 4800;
 export const WORLD_HEIGHT = 720;
 
-export function createPlayer(x = 90, y = 420) {
+export function createPlayer(x = 90, y = 522) {
   return { x, y, width: 38, height: 68, vx: 0, vy: 0, grounded: false, facing: 1 };
 }
 

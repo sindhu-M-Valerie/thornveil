@@ -40,8 +40,8 @@ export default function App() {
         </section>
       </div>}
     </section> : <section className="game-screen">
-      <header className="game-hud"><div><p className="eyebrow">REALM I</p><h2>The Thornbound Ruins</h2></div><div className="hud-right"><span>MOVE A / D OR ← / →</span><span>JUMP SPACE / W / ↑</span><button onClick={() => setScreen('title')}>Main menu</button></div></header>
-      <div className="canvas-wrap"><canvas ref={canvasRef} aria-label="Playable THORNVEIL prototype. Move with A and D or arrow keys; jump with Space." /><p className="prototype-label">ENGINE PROTOTYPE · FINAL ILLUSTRATED LEVEL ART IS BEING INTEGRATED</p></div>
+      <header className="game-hud"><div><p className="eyebrow">REALM I</p><h2>The Thornbound Ruins</h2></div><div className="hud-right"><span>MOVE A / D OR ← / →</span><span>JUMP SPACE / W / ↑</span><span>RESTART R</span><button onClick={() => setScreen('title')}>Main menu</button></div></header>
+      <div className="canvas-wrap"><canvas ref={canvasRef} aria-label="Playable Realm I: The Thornbound Ruins. Move with A and D or arrow keys; jump with Space." /><p className="prototype-label">REALM I · THE THORNBOUND RUINS</p></div>
     </section>}
   </main>;
 }

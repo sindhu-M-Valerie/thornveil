@@ -1,67 +1,464 @@
 import { createPlayer, updatePlayer, WORLD_WIDTH, WORLD_HEIGHT } from './Physics.js';
 
-const platforms = [
-  {x:0,y:590,width:540,height:130},{x:620,y:525,width:250,height:195},{x:960,y:455,width:250,height:265},
-  {x:1320,y:520,width:280,height:200},{x:1710,y:450,width:300,height:270},{x:2130,y:590,width:470,height:130},
-  {x:300,y:470,width:170,height:22},{x:760,y:390,width:150,height:22},{x:1090,y:330,width:175,height:22},
-  {x:1470,y:410,width:160,height:22},{x:1820,y:345,width:170,height:22}
+export const platforms = [
+  { x: 0, y: 590, width: 780, height: 130, type: 'stone' },
+  { x: 860, y: 590, width: 760, height: 130, type: 'stone' },
+  { x: 1700, y: 590, width: 700, height: 130, type: 'stone' },
+  { x: 2480, y: 590, width: 650, height: 130, type: 'stone' },
+  { x: 3210, y: 590, width: 770, height: 130, type: 'stone' },
+  { x: 4060, y: 590, width: 740, height: 130, type: 'stone' },
+  { x: 980, y: 500, width: 170, height: 24, type: 'stone' },
+  { x: 1210, y: 430, width: 150, height: 24, type: 'stone' },
+  { x: 1430, y: 500, width: 150, height: 24, type: 'stone' },
+  { x: 1780, y: 500, width: 180, height: 24, type: 'bridge' },
+  { x: 2040, y: 440, width: 150, height: 24, type: 'bridge' },
+  { x: 2270, y: 375, width: 170, height: 24, type: 'bridge' },
+  { x: 2520, y: 440, width: 190, height: 24, type: 'bridge' },
+  { x: 2790, y: 505, width: 190, height: 24, type: 'bridge' },
+  { x: 3310, y: 510, width: 190, height: 24, type: 'stone' },
+  { x: 3580, y: 445, width: 180, height: 24, type: 'stone' },
+  { x: 3840, y: 510, width: 150, height: 24, type: 'stone' },
+];
+
+const checkpoints = [
+  { x: 100, y: 522, area: 'The Forgotten Path' },
+  { x: 920, y: 522, area: 'The Thorn Corridor' },
+  { x: 1730, y: 522, area: 'The Broken Bridge' },
+  { x: 2510, y: 522, area: 'The Rose Courtyard' },
+  { x: 3240, y: 522, area: 'The Sealed Gate' },
+];
+
+const hazards = [
+  { x: 1120, y: 570, width: 110, height: 20 },
+  { x: 1960, y: 570, width: 90, height: 20 },
+  { x: 2740, y: 570, width: 120, height: 20 },
+  { x: 3460, y: 570, width: 120, height: 20 },
+  { x: 4200, y: 570, width: 100, height: 20 },
+];
+
+const moonFragments = [
+  { x: 540, y: 510 }, { x: 1030, y: 450 }, { x: 1285, y: 380 }, { x: 1498, y: 450 },
+  { x: 1865, y: 450 }, { x: 2115, y: 390 }, { x: 2355, y: 325 }, { x: 2615, y: 390 },
+  { x: 2875, y: 455 }, { x: 3378, y: 460 }, { x: 3670, y: 395 }, { x: 4380, y: 510 },
 ];
 
 export class GameEngine {
   constructor(canvas) {
-    this.canvas = canvas; this.ctx = canvas.getContext('2d'); this.running = false; this.last = 0; this.elapsed = 0; this.cameraX = 0;
-    this.player = createPlayer(); this.keys = new Set(); this.jumpPressed = false;
+    this.canvas = canvas;
+    this.ctx = canvas.getContext('2d');
+    this.running = false;
+    this.last = 0;
+    this.elapsed = 0;
+    this.cameraX = 0;
+    this.player = createPlayer();
+    this.keys = new Set();
+    this.jumpPressed = false;
+    this.health = 3;
+    this.invulnerable = 0;
+    this.checkpoint = 0;
+    this.collected = new Set();
+    this.state = 'playing';
     this.levelBackground = new Image();
     this.levelBackground.src = '/assets/kKHEviMNGKlkbVbobGFLYUo6qAKTlX_NSmDLR4bIBXBR-lW7AESkb8gJYncz7_ydVnH6oTrg8hYLjJtyUglq6tQymPFvL0ArOe3M0XbTrvjz06x-DtNpRj0IXU_xgwyQn1ftg9FQi9t4DoSvWqFO1WZWuG8pHMojA6NAldup5P__u5ZHBKAH9_e2gWrKn3mx.jpeg';
-    this.fairy = new Image();
-    this.fairy.src = '/assets/0482677e-8158-428a-bb74-2f212a908fca.png';
-    this.petals = Array.from({length:42},(_,i)=>({x:(i*137)%WORLD_WIDTH,y:(i*71)%WORLD_HEIGHT,s:1.5+(i%3),v:12+(i%5)*5,p:i*1.3}));
-    this.frame = this.frame.bind(this); this.keyDown = this.keyDown.bind(this); this.keyUp = this.keyUp.bind(this); this.resize = this.resize.bind(this);
+    this.petals = Array.from({ length: 56 }, (_, i) => ({
+      x: (i * 97) % WORLD_WIDTH,
+      y: (i * 53) % 540,
+      size: 1.5 + (i % 3),
+      speed: 14 + (i % 5) * 4,
+      phase: i * 1.37,
+    }));
+    this.frame = this.frame.bind(this);
+    this.keyDown = this.keyDown.bind(this);
+    this.keyUp = this.keyUp.bind(this);
+    this.resize = this.resize.bind(this);
   }
-  start(){this.resize();window.addEventListener('resize',this.resize);window.addEventListener('keydown',this.keyDown);window.addEventListener('keyup',this.keyUp);this.running=true;this.last=performance.now();requestAnimationFrame(this.frame);}
-  stop(){this.running=false;window.removeEventListener('resize',this.resize);window.removeEventListener('keydown',this.keyDown);window.removeEventListener('keyup',this.keyUp);}
-  resize(){const r=this.canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);this.canvas.width=Math.max(1,Math.floor(r.width*d));this.canvas.height=Math.max(1,Math.floor(r.height*d));}
-  keyDown(e){const k=e.key.toLowerCase();if([' ','arrowleft','arrowright','arrowup'].includes(k))e.preventDefault();if([' ','w','arrowup'].includes(k)&&!this.keys.has(k))this.jumpPressed=true;this.keys.add(k);}
-  keyUp(e){this.keys.delete(e.key.toLowerCase());}
-  frame(now){if(!this.running)return;const dt=Math.min((now-this.last)/1000,.04);this.last=now;this.elapsed+=dt;
-    updatePlayer(this.player,{left:this.keys.has('a')||this.keys.has('arrowleft'),right:this.keys.has('d')||this.keys.has('arrowright'),jumpPressed:this.jumpPressed},platforms,dt);this.jumpPressed=false;
-    if(this.player.y>WORLD_HEIGHT+100)this.player=createPlayer();
-    const w=this.canvas.clientWidth;this.cameraX=Math.max(0,Math.min(WORLD_WIDTH-w,this.player.x-w*.35));this.render(w,this.canvas.clientHeight);requestAnimationFrame(this.frame);
+
+  start() {
+    this.resize();
+    window.addEventListener('resize', this.resize);
+    window.addEventListener('keydown', this.keyDown);
+    window.addEventListener('keyup', this.keyUp);
+    this.running = true;
+    this.last = performance.now();
+    requestAnimationFrame(this.frame);
   }
-  render(w,h){const c=this.ctx,d=Math.min(devicePixelRatio||1,2);c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,w,h);const sy=h/WORLD_HEIGHT;c.save();c.scale(1,sy);
-    if (this.levelBackground.complete) c.drawImage(this.levelBackground, 0, 0, WORLD_WIDTH, WORLD_HEIGHT);
-    else { const bg=c.createLinearGradient(0,0,0,WORLD_HEIGHT);bg.addColorStop(0,'#20272B');bg.addColorStop(.62,'#343B40');bg.addColorStop(1,'#20272B');c.fillStyle=bg;c.fillRect(0,0,WORLD_WIDTH,WORLD_HEIGHT); }
-    c.fillStyle='rgba(32,39,43,.18)';
-    c.fillRect(0,0,WORLD_WIDTH,WORLD_HEIGHT);
-    this.mist(w);c.save();c.translate(-this.cameraX,0);this.ruins();this.drawPlatforms();this.drawPetals();this.drawPlayer();c.restore();this.vignette(w,WORLD_HEIGHT);c.restore();
+
+  stop() {
+    this.running = false;
+    window.removeEventListener('resize', this.resize);
+    window.removeEventListener('keydown', this.keyDown);
+    window.removeEventListener('keyup', this.keyUp);
   }
-  mist(w){const x=w*.76,y=110,g=this.ctx.createRadialGradient(x,y,8,x,y,190);g.addColorStop(0,'rgba(177,168,163,.24)');g.addColorStop(1,'rgba(177,168,163,0)');this.ctx.fillStyle=g;this.ctx.fillRect(x-190,0,380,330);
-    this.ctx.beginPath();this.ctx.arc(x,y,48,0,Math.PI*2);this.ctx.fillStyle='#858789';this.ctx.fill();
-    for(let i=0;i<8;i++){const mx=((i*211+this.elapsed*(7+i))%(w+320))-110,my=270+i*39,mg=this.ctx.createRadialGradient(mx,my,5,mx,my,190);mg.addColorStop(0,'rgba(177,168,163,.09)');mg.addColorStop(1,'rgba(177,168,163,0)');this.ctx.fillStyle=mg;this.ctx.fillRect(mx-190,my-70,380,140);}
+
+  resize() {
+    const rect = this.canvas.getBoundingClientRect();
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    this.canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+    this.canvas.height = Math.max(1, Math.floor(rect.height * dpr));
   }
-  ruins(){const c=this.ctx;const towers=[[100,205,205,385],[485,130,170,460],[845,195,220,395],[1230,110,220,480],[1630,175,190,415],[2020,140,230,450]];
-    for(const [x,y,w,h] of towers){c.fillStyle='#20272B';c.fillRect(x,y,w,h);c.fillStyle='#343B40';c.fillRect(x+13,y+17,w-26,h-17);this.window(x+w/2,y+90,38,75);for(let r=0;r<5;r++)for(let col=0;col<Math.floor(w/42);col++){c.strokeStyle='rgba(133,135,137,.15)';c.strokeRect(x+8+col*42,y+14+r*52,34,42);}}
-    this.vine(65,350,360,.5);this.vine(790,315,420,1.3);this.vine(1510,335,410,2.2);
+
+  keyDown(event) {
+    const key = event.key.toLowerCase();
+    if ([' ', 'arrowleft', 'arrowright', 'arrowup'].includes(key)) event.preventDefault();
+    if ([' ', 'w', 'arrowup'].includes(key) && !this.keys.has(key)) this.jumpPressed = true;
+    if (key === 'r' && (this.state === 'failed' || this.state === 'complete')) this.restart();
+    this.keys.add(key);
   }
-  window(x,y,w,h){const c=this.ctx;c.fillStyle='#20272B';c.beginPath();c.moveTo(x-w/2,y+h/2);c.lineTo(x-w/2,y+12);c.quadraticCurveTo(x,y-20,x+w/2,y+12);c.lineTo(x+w/2,y+h/2);c.closePath();c.fill();c.strokeStyle='#858789';c.lineWidth=2;c.stroke();}
-  vine(x,y,len,phase){const c=this.ctx;c.strokeStyle='#292F2D';c.lineWidth=5;c.beginPath();c.moveTo(x,y);for(let i=1;i<=14;i++)c.lineTo(x+Math.sin(i*.68+phase)*27,y+i*len/14);c.stroke();for(let i=2;i<=13;i+=2){const px=x+Math.sin(i*.68+phase)*27,py=y+i*len/14;this.rose(px+(i%4?18:-18),py,8+(i%3)*2);}}
-  rose(x,y,r){const c=this.ctx;c.save();c.translate(x,y);c.fillStyle='#57252F';for(let i=0;i<5;i++){c.beginPath();c.ellipse(Math.cos(i*1.25)*r*.34,Math.sin(i*1.25)*r*.34,r*.55,r*.37,i*1.25,0,Math.PI*2);c.fill();}c.beginPath();c.arc(0,0,r*.27,0,Math.PI*2);c.fillStyle='#702F3A';c.fill();c.restore();}
-  drawPlatforms(){const c=this.ctx;for(const p of platforms){const g=c.createLinearGradient(0,p.y,0,p.y+p.height);g.addColorStop(0,'#858789');g.addColorStop(.14,'#51494A');g.addColorStop(1,'#20272B');c.fillStyle=g;c.fillRect(p.x,p.y,p.width,p.height);c.strokeStyle='rgba(177,168,163,.35)';c.strokeRect(p.x,p.y,p.width,p.height);c.strokeStyle='rgba(32,39,43,.8)';c.beginPath();c.moveTo(p.x,p.y+31);c.lineTo(p.x+p.width,p.y+31);c.stroke();for(let x=p.x+18;x<p.x+p.width-8;x+=42){c.fillStyle='rgba(32,39,43,.35)';c.fillRect(x,p.y+13,2,Math.min(24,p.height-14));}}}
-  drawPetals(){const c=this.ctx;for(const p of this.petals){const x=(p.x+Math.sin(this.elapsed+p.p)*18)%WORLD_WIDTH,y=(p.y+this.elapsed*p.v)%WORLD_HEIGHT;c.save();c.translate(x,y);c.rotate(Math.sin(this.elapsed*1.6+p.p));c.fillStyle='rgba(112,47,58,.78)';c.beginPath();c.ellipse(0,0,p.s*1.8,p.s,.5,0,Math.PI*2);c.fill();c.restore();}}
-  drawPlayer(){
-    const c=this.ctx,p=this.player;
-    c.save();
-    c.translate(p.x+p.width/2,p.y+p.height/2);
-    c.scale(p.facing,1);
-    if (this.fairy.complete) {
-      c.drawImage(this.fairy, -62, -63, 124, 126);
-    } else {
-      c.fillStyle='#20272B';
-      c.beginPath();
-      c.ellipse(0,0,18,34,0,0,Math.PI*2);
-      c.fill();
+
+  keyUp(event) { this.keys.delete(event.key.toLowerCase()); }
+
+  restart() {
+    this.player = createPlayer(checkpoints[this.checkpoint].x, checkpoints[this.checkpoint].y);
+    this.health = 3;
+    this.invulnerable = 0;
+    this.state = 'playing';
+  }
+
+  frame(now) {
+    if (!this.running) return;
+    const dt = Math.min((now - this.last) / 1000, 0.04);
+    this.last = now;
+    this.elapsed += dt;
+    if (this.state === 'playing') {
+      updatePlayer(
+        this.player,
+        {
+          left: this.keys.has('a') || this.keys.has('arrowleft'),
+          right: this.keys.has('d') || this.keys.has('arrowright'),
+          jumpPressed: this.jumpPressed,
+        },
+        platforms,
+        dt,
+      );
+      this.jumpPressed = false;
+      this.updateLevel(dt);
     }
-    c.restore();
+    const viewWidth = this.canvas.clientWidth;
+    this.cameraX = Math.max(0, Math.min(WORLD_WIDTH - viewWidth, this.player.x - viewWidth * 0.35));
+    this.render(viewWidth, this.canvas.clientHeight);
+    requestAnimationFrame(this.frame);
   }
-  vignette(w,h){const c=this.ctx,g=c.createRadialGradient(w/2,h/2,h*.2,w/2,h/2,w*.72);g.addColorStop(0,'rgba(32,39,43,0)');g.addColorStop(1,'rgba(32,39,43,.65)');c.fillStyle=g;c.fillRect(0,0,w,h);}
+
+  updateLevel(dt) {
+    this.invulnerable = Math.max(0, this.invulnerable - dt);
+    checkpoints.forEach((checkpoint, index) => {
+      if (index > this.checkpoint && this.player.x > checkpoint.x) this.checkpoint = index;
+    });
+
+    for (const hazard of hazards) {
+      const overlaps = this.player.x + this.player.width > hazard.x &&
+        this.player.x < hazard.x + hazard.width &&
+        this.player.y + this.player.height > hazard.y &&
+        this.player.y < hazard.y + hazard.height;
+      if (overlaps && this.invulnerable === 0) {
+        this.health -= 1;
+        this.invulnerable = 1.2;
+        this.player.vy = -420;
+        this.player.vx = this.player.facing * -220;
+        if (this.health <= 0) this.state = 'failed';
+      }
+    }
+
+    moonFragments.forEach((fragment, index) => {
+      if (this.collected.has(index)) return;
+      const dx = this.player.x + this.player.width / 2 - fragment.x;
+      const dy = this.player.y + this.player.height / 2 - fragment.y;
+      if (dx * dx + dy * dy < 38 * 38) this.collected.add(index);
+    });
+
+    if (this.player.y > WORLD_HEIGHT + 120) {
+      this.health -= 1;
+      if (this.health <= 0) {
+        this.state = 'failed';
+      } else {
+        const checkpoint = checkpoints[this.checkpoint];
+        this.player = createPlayer(checkpoint.x, checkpoint.y);
+        this.invulnerable = 1;
+      }
+    }
+
+    if (this.player.x > 4560 && this.player.y + this.player.height > 500) {
+      this.state = 'complete';
+    }
+  }
+
+  render(viewWidth, viewHeight) {
+    const ctx = this.ctx;
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, viewWidth, viewHeight);
+    const scaleY = viewHeight / WORLD_HEIGHT;
+    ctx.save();
+    ctx.scale(1, scaleY);
+
+    this.drawSky(viewWidth);
+    ctx.save();
+    ctx.translate(-this.cameraX, 0);
+    this.drawParallaxRuins();
+    this.drawAreaMarkers();
+    this.drawPlatforms();
+    this.drawHazards();
+    this.drawFragments();
+    this.drawGate();
+    this.drawPetals();
+    this.drawPlayer();
+    ctx.restore();
+
+    this.drawAtmosphere(viewWidth);
+    this.drawHud(viewWidth);
+    ctx.restore();
+  }
+
+  drawSky(viewWidth) {
+    const ctx = this.ctx;
+    const gradient = ctx.createLinearGradient(0, 0, 0, WORLD_HEIGHT);
+    gradient.addColorStop(0, '#20272B');
+    gradient.addColorStop(0.58, '#343B40');
+    gradient.addColorStop(1, '#20272B');
+    ctx.fillStyle = gradient;
+    ctx.fillRect(-WORLD_WIDTH, 0, WORLD_WIDTH * 3, WORLD_HEIGHT);
+
+    const moonX = viewWidth * 0.78 + Math.sin(this.elapsed * 0.08) * 18;
+    const moon = ctx.createRadialGradient(moonX, 120, 12, moonX, 120, 150);
+    moon.addColorStop(0, 'rgba(177,168,163,.22)');
+    moon.addColorStop(1, 'rgba(177,168,163,0)');
+    ctx.fillStyle = moon;
+    ctx.fillRect(moonX - 160, -40, 320, 320);
+  }
+
+  drawParallaxRuins() {
+    const ctx = this.ctx;
+    ctx.save();
+    ctx.translate(-this.cameraX * 0.12, 0);
+    ctx.fillStyle = '#20272B';
+    for (let x = -400; x < WORLD_WIDTH + 1000; x += 520) {
+      ctx.beginPath();
+      ctx.moveTo(x, 590);
+      ctx.lineTo(x + 40, 230);
+      ctx.lineTo(x + 150, 230);
+      ctx.lineTo(x + 210, 590);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = '#343B40';
+      ctx.fillRect(x + 70, 310, 66, 280);
+      ctx.fillStyle = '#20272B';
+    }
+    ctx.restore();
+
+    if (this.levelBackground.complete) {
+      ctx.globalAlpha = 0.25;
+      ctx.drawImage(this.levelBackground, 0, 90, 1024, 500);
+      ctx.drawImage(this.levelBackground, 1024, 90, 1024, 500);
+      ctx.globalAlpha = 1;
+    }
+  }
+
+  drawAreaMarkers() {
+    const ctx = this.ctx;
+    const labels = [
+      [120, 'FORGOTTEN PATH'], [980, 'THORN CORRIDOR'], [1780, 'BROKEN BRIDGE'],
+      [2550, 'ROSE COURTYARD'], [4090, 'SEALED GATE'],
+    ];
+    ctx.font = '12px Arial';
+    ctx.fillStyle = 'rgba(177,168,163,.72)';
+    ctx.textAlign = 'center';
+    labels.forEach(([x, label]) => ctx.fillText(label, x, 155));
+  }
+
+  drawPlatforms() {
+    const ctx = this.ctx;
+    platforms.forEach(platform => {
+      const gradient = ctx.createLinearGradient(0, platform.y, 0, platform.y + platform.height);
+      gradient.addColorStop(0, '#858789');
+      gradient.addColorStop(0.16, '#51494A');
+      gradient.addColorStop(1, '#20272B');
+      ctx.fillStyle = gradient;
+      ctx.fillRect(platform.x, platform.y, platform.width, platform.height);
+      ctx.strokeStyle = 'rgba(177,168,163,.38)';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(platform.x, platform.y, platform.width, Math.min(platform.height, 28));
+      ctx.fillStyle = '#292F2D';
+      for (let x = platform.x + 18; x < platform.x + platform.width - 8; x += 46) {
+        ctx.fillRect(x, platform.y - 5, 3, 12);
+      }
+    });
+  }
+
+  drawHazards() {
+    const ctx = this.ctx;
+    hazards.forEach(hazard => {
+      ctx.fillStyle = '#292F2D';
+      for (let x = hazard.x; x < hazard.x + hazard.width; x += 15) {
+        ctx.beginPath();
+        ctx.moveTo(x, hazard.y + hazard.height);
+        ctx.lineTo(x + 7, hazard.y - 16 - ((x / 15) % 3) * 3);
+        ctx.lineTo(x + 14, hazard.y + hazard.height);
+        ctx.closePath();
+        ctx.fill();
+      }
+      ctx.fillStyle = '#702F3A';
+      ctx.beginPath();
+      ctx.arc(hazard.x + hazard.width * 0.5, hazard.y - 5, 7, 0, Math.PI * 2);
+      ctx.fill();
+    });
+  }
+
+  drawFragments() {
+    const ctx = this.ctx;
+    moonFragments.forEach((fragment, index) => {
+      if (this.collected.has(index)) return;
+      const pulse = 1 + Math.sin(this.elapsed * 2.5 + index) * 0.12;
+      ctx.save();
+      ctx.translate(fragment.x, fragment.y);
+      ctx.scale(pulse, pulse);
+      ctx.rotate(this.elapsed * 0.35);
+      ctx.fillStyle = '#B1A8A3';
+      ctx.beginPath();
+      ctx.moveTo(0, -11);
+      ctx.lineTo(8, 0);
+      ctx.lineTo(0, 11);
+      ctx.lineTo(-8, 0);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    });
+  }
+
+  drawGate() {
+    const ctx = this.ctx;
+    const x = 4610;
+    ctx.fillStyle = '#343B40';
+    ctx.fillRect(x - 90, 280, 180, 310);
+    ctx.fillStyle = '#20272B';
+    ctx.beginPath();
+    ctx.moveTo(x - 66, 590);
+    ctx.lineTo(x - 66, 380);
+    ctx.quadraticCurveTo(x, 230, x + 66, 380);
+    ctx.lineTo(x + 66, 590);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = '#858789';
+    ctx.lineWidth = 9;
+    ctx.stroke();
+    ctx.fillStyle = '#292F2D';
+    ctx.fillRect(x - 18, 390, 36, 200);
+  }
+
+  drawPetals() {
+    const ctx = this.ctx;
+    this.petals.forEach(petal => {
+      const x = (petal.x + Math.sin(this.elapsed + petal.phase) * 24) % WORLD_WIDTH;
+      const y = (petal.y + this.elapsed * petal.speed) % 580;
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(Math.sin(this.elapsed * 1.4 + petal.phase));
+      ctx.fillStyle = 'rgba(112,47,58,.72)';
+      ctx.beginPath();
+      ctx.ellipse(0, 0, petal.size * 1.8, petal.size, 0.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    });
+  }
+
+  drawPlayer() {
+    const ctx = this.ctx;
+    const player = this.player;
+    if (this.invulnerable > 0 && Math.floor(this.elapsed * 12) % 2 === 0) ctx.globalAlpha = 0.35;
+    ctx.save();
+    ctx.translate(player.x + player.width / 2, player.y + player.height / 2);
+    ctx.scale(player.facing, 1);
+
+    ctx.fillStyle = 'rgba(177,168,163,.12)';
+    ctx.strokeStyle = '#858789';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.ellipse(-20, 0, 22, 9, -0.55, 0, Math.PI * 2);
+    ctx.ellipse(20, 0, 22, 9, 0.55, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = '#51494A';
+    ctx.beginPath();
+    ctx.moveTo(-13, 5);
+    ctx.quadraticCurveTo(-20, 38, 0, 42);
+    ctx.quadraticCurveTo(20, 38, 13, 5);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = '#702F3A';
+    ctx.beginPath();
+    ctx.moveTo(-7, 22);
+    ctx.quadraticCurveTo(0, 28, 7, 22);
+    ctx.stroke();
+
+    ctx.fillStyle = '#B1A8A3';
+    ctx.beginPath();
+    ctx.arc(0, -20, 11, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#858789';
+    ctx.beginPath();
+    ctx.moveTo(-12, -17);
+    ctx.quadraticCurveTo(-18, -38, -5, -48);
+    ctx.quadraticCurveTo(12, -43, 12, -18);
+    ctx.quadraticCurveTo(5, -27, -12, -17);
+    ctx.fill();
+    ctx.fillStyle = '#702F3A';
+    ctx.beginPath();
+    ctx.arc(-7, -43, 4, 0, Math.PI * 2);
+    ctx.arc(2, -47, 4, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+    ctx.globalAlpha = 1;
+  }
+
+  drawAtmosphere(viewWidth) {
+    const ctx = this.ctx;
+    for (let i = 0; i < 5; i++) {
+      const x = ((i * 310 + this.elapsed * (8 + i * 2)) % (viewWidth + 400)) - 200;
+      const y = 560 + Math.sin(this.elapsed * 0.18 + i) * 8;
+      const fog = ctx.createRadialGradient(x, y, 10, x, y, 170);
+      fog.addColorStop(0, 'rgba(177,168,163,.11)');
+      fog.addColorStop(1, 'rgba(177,168,163,0)');
+      ctx.fillStyle = fog;
+      ctx.fillRect(x - 170, y - 55, 340, 110);
+    }
+
+    const vignette = ctx.createRadialGradient(viewWidth / 2, WORLD_HEIGHT / 2, 160, viewWidth / 2, WORLD_HEIGHT / 2, viewWidth * 0.72);
+    vignette.addColorStop(0, 'rgba(32,39,43,0)');
+    vignette.addColorStop(1, 'rgba(32,39,43,.58)');
+    ctx.fillStyle = vignette;
+    ctx.fillRect(0, 0, viewWidth, WORLD_HEIGHT);
+  }
+
+  drawHud(viewWidth) {
+    const ctx = this.ctx;
+    ctx.fillStyle = 'rgba(32,39,43,.78)';
+    ctx.fillRect(18, 18, 230, 68);
+    ctx.strokeStyle = 'rgba(177,168,163,.55)';
+    ctx.strokeRect(18.5, 18.5, 229, 67);
+    ctx.fillStyle = '#B1A8A3';
+    ctx.font = '13px Arial';
+    ctx.textAlign = 'left';
+    ctx.fillText(`Health ${'◆'.repeat(this.health)}${'◇'.repeat(3 - this.health)}`, 34, 43);
+    ctx.fillText(`Moon fragments ${this.collected.size}/${moonFragments.length}`, 34, 68);
+
+    ctx.textAlign = 'center';
+    if (this.state === 'failed') {
+      ctx.fillStyle = 'rgba(32,39,43,.88)';
+      ctx.fillRect(viewWidth / 2 - 180, 270, 360, 150);
+      ctx.fillStyle = '#B1A8A3';
+      ctx.font = '28px Georgia';
+      ctx.fillText('The thorns claimed you', viewWidth / 2, 330);
+      ctx.font = '16px Arial';
+      ctx.fillText('Press R to restart', viewWidth / 2, 370);
+    }
+    if (this.state === 'complete') {
+      ctx.fillStyle = 'rgba(32,39,43,.88)';
+      ctx.fillRect(viewWidth / 2 - 180, 270, 360, 150);
+      ctx.fillStyle = '#B1A8A3';
+      ctx.font = '28px Georgia';
+      ctx.fillText('Realm I complete', viewWidth / 2, 330);
+      ctx.font = '16px Arial';
+      ctx.fillText(`Moon fragments ${this.collected.size}/${moonFragments.length}`, viewWidth / 2, 370);
+    }
+  }
 }
