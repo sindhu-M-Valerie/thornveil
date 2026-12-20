@@ -26,21 +26,3 @@ jobs:
         run: |
           PKG=$(find . -name package.json -not -path "*/node_modules/*" | awk '{print length, $0}' | sort -n | head -1 | cut -d' ' -f2-)
           echo "APP_DIR=$(dirname "$PKG")" >> "$GITHUB_ENV"
-      - name: Install and build
-        working-directory: ${{ env.APP_DIR }}
-        run: |
-          npm ci
-          npm run build
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: ${{ env.APP_DIR }}/dist
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
