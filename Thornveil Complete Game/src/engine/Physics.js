@@ -1,7 +1,7 @@
 export const GRAVITY = 1750;
 export const MOVE_SPEED = 260;
 export const JUMP_VELOCITY = -675;
-export const DOUBLE_JUMP_VELOCITY = -620;
+export const DOUBLE_JUMP_VELOCITY = -670;
 export const WORLD_HEIGHT = 720;
 
 export function createPlayer(x = 90, y = 500) {
@@ -19,7 +19,7 @@ export function updatePlayer(player, input, platforms, dt, world) {
   player.vx = direction * MOVE_SPEED;
   if (direction) player.facing = direction;
 
-  if (input.jumpPressed) player.jumpBuffer = 0.12;
+  if (input.jumpPressed) player.jumpBuffer = 0.16;
   player.jumpBuffer = Math.max(0, player.jumpBuffer - dt);
 
   if (player.grounded) {
