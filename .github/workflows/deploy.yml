@@ -22,8 +22,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Move app to a simple folder name
-        run: mv "thornveil-starter 5" app
+      - name: Assemble the app from the latest uploaded files
+        run: |
+          mv "thornveil-starter 5" app
+          if [ -d src ]; then cp -r src/. app/src/; fi
+          if [ -f "app/src/styles (1).css" ]; then cp "app/src/styles (1).css" app/src/styles.css; fi
+          rm -f "app/src/App (7).jsx" "app/src/styles (1).css"
       - name: Install and build
         working-directory: app
         run: |
