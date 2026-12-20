@@ -17,16 +17,21 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: "Thornveil Complete Game"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm ci
-      - run: npm run build
+      - name: Use the newest uploaded files
+        run: |
+          if [ -d src ]; then cp -r src/. "Thornveil Complete Game/src/"; fi
+          if [ -d public ]; then cp -r public/. "Thornveil Complete Game/public/"; fi
+          rm -f "Thornveil Complete Game/src/engine/GameEngine (1).js" "Thornveil Complete Game/src/App (9).jsx"
+      - name: Install and build
+        working-directory: "Thornveil Complete Game"
+        run: |
+          npm ci
+          npm run build
       - uses: actions/upload-pages-artifact@v3
         with:
           path: "Thornveil Complete Game/dist"
