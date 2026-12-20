@@ -1090,24 +1090,57 @@ export class GameEngine {
     });
   }
 
-  /* a blood rose: deep crimson petals around a spiral heart, with a pulsing glow */
+  /* a blood rose seen from the front: layered, overlapping petals curling into a tight spiral heart, on a short stem with leaves */
   drawRoseIcon(x, y, r) {
     const ctx = this.ctx;
-    ctx.fillStyle = '#2f5a3a';
-    ctx.beginPath(); ctx.ellipse(x - r * 0.9, y + r * 0.75, r * 0.7, r * 0.32, -0.6, 0, Math.PI * 2); ctx.fill();
-    ctx.beginPath(); ctx.ellipse(x + r * 0.9, y + r * 0.75, r * 0.7, r * 0.32, 0.6, 0, Math.PI * 2); ctx.fill();
-    const rings = [[1, '#7d0f22', 6], [0.72, '#b3203a', 5], [0.46, '#d93a55', 4]];
-    rings.forEach(([k, col, n], ri) => {
-      ctx.fillStyle = col;
-      for (let i = 0; i < n; i++) {
-        const a = (i / n) * Math.PI * 2 + ri * 0.5;
-        ctx.beginPath(); ctx.arc(x + Math.cos(a) * r * 0.5 * k, y + Math.sin(a) * r * 0.5 * k, r * 0.5 * k, 0, Math.PI * 2); ctx.fill();
-      }
-    });
-    ctx.strokeStyle = '#5a0a18'; ctx.lineWidth = Math.max(1, r * 0.12);
+    ctx.save();
+    ctx.translate(x, y);
+    const lw = Math.max(0.8, r * 0.07);
+    // stem and leaves
+    ctx.strokeStyle = '#1f4a2c'; ctx.lineWidth = Math.max(1.2, r * 0.16); ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(0, r * 0.7); ctx.quadraticCurveTo(r * 0.12, r * 1.3, 0, r * 1.75); ctx.stroke();
+    const leaf = (dir) => {
+      ctx.save(); ctx.translate(0, r * 1.2); ctx.scale(dir, 1); ctx.rotate(-0.9);
+      const g = ctx.createLinearGradient(0, 0, r * 1.2, 0); g.addColorStop(0, '#1f4a2c'); g.addColorStop(1, '#3f8a52');
+      ctx.fillStyle = g; ctx.strokeStyle = '#173a22'; ctx.lineWidth = lw;
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.bezierCurveTo(r * 0.3, -r * 0.5, r * 0.95, -r * 0.42, r * 1.25, 0);
+      ctx.bezierCurveTo(r * 0.95, r * 0.4, r * 0.3, r * 0.45, 0, 0); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(r * 0.1, 0); ctx.lineTo(r * 1.05, 0); ctx.strokeStyle = 'rgba(160,220,170,.55)'; ctx.stroke();
+      ctx.restore();
+    };
+    leaf(1); leaf(-1);
+    // small sepals under the bloom
+    ctx.fillStyle = '#2a5f38';
+    for (let i = 0; i < 5; i++) {
+      ctx.save(); ctx.rotate(i * 1.2566 + 0.3); ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(r * 0.16, -r * 0.6, 0, -r * 1.12); ctx.quadraticCurveTo(-r * 0.16, -r * 0.6, 0, 0); ctx.fill(); ctx.restore();
+    }
+    // one petal: a broad rounded cup shape, lighter at the rim
+    const petal = (ang, len, wid, c0, c1, edge) => {
+      ctx.save(); ctx.rotate(ang);
+      const g = ctx.createRadialGradient(0, -len * 0.95, 0, 0, -len * 0.45, len);
+      g.addColorStop(0, c1); g.addColorStop(1, c0);
+      ctx.fillStyle = g; ctx.strokeStyle = edge; ctx.lineWidth = lw;
+      ctx.beginPath(); ctx.moveTo(0, 0);
+      ctx.bezierCurveTo(wid * 1.25, -len * 0.12, wid * 1.2, -len * 1.02, 0, -len);
+      ctx.bezierCurveTo(-wid * 1.2, -len * 1.02, -wid * 1.25, -len * 0.12, 0, 0);
+      ctx.fill(); ctx.stroke(); ctx.restore();
+    };
+    const layers = [
+      { n: 5, len: 1.0, wid: 0.5, off: 0.1, c0: '#6e0a1d', c1: '#b2243f', e: '#3d0510' },
+      { n: 5, len: 0.8, wid: 0.42, off: 0.1 + Math.PI / 5, c0: '#8c1128', c1: '#cf3a56', e: '#4a0713' },
+      { n: 4, len: 0.6, wid: 0.36, off: 0.5, c0: '#a8162f', c1: '#e45670', e: '#560816' },
+      { n: 3, len: 0.4, wid: 0.3, off: 1.2, c0: '#bc1d39', c1: '#f0728a', e: '#620a1a' },
+    ];
+    layers.forEach(L => { for (let i = 0; i < L.n; i++) petal(L.off + (i / L.n) * Math.PI * 2, r * L.len, r * L.wid, L.c0, L.c1, L.e); });
+    // the tight spiral heart
+    ctx.strokeStyle = '#4a0713'; ctx.lineWidth = Math.max(1, r * 0.1); ctx.lineCap = 'round';
     ctx.beginPath();
-    for (let i = 0; i < 18; i++) { const a = i * 0.7, rr = (i / 18) * r * 0.42; ctx.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); }
+    for (let i = 0; i <= 26; i++) { const t = i / 26, a = t * Math.PI * 3.4 + 0.6, rr = r * (0.04 + t * 0.26); const px = Math.cos(a) * rr, py = Math.sin(a) * rr; if (i) ctx.lineTo(px, py); else ctx.moveTo(px, py); }
     ctx.stroke();
+    // a soft glint on the upper petals
+    ctx.fillStyle = 'rgba(255,225,230,.28)';
+    ctx.beginPath(); ctx.ellipse(-r * 0.3, -r * 0.55, r * 0.22, r * 0.1, -0.6, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
   }
 
   drawRoses() {
@@ -1120,7 +1153,7 @@ export class GameEngine {
       g.addColorStop(0, `rgba(235,60,85,${0.55 * pulse})`);
       g.addColorStop(1, 'rgba(235,60,85,0)');
       ctx.fillStyle = g; ctx.fillRect(r.x - 60, r.y + bob - 60, 120, 120);
-      this.drawRoseIcon(r.x, r.y + bob, 17);
+      this.drawRoseIcon(r.x, r.y + bob, 22);
       if (Math.random() < 0.05) this.spawnFx('spark', r.x, r.y + bob, 1, { colors: ['#ffd1d8', '#ff8095'], spread: 25, gravity: -30, size: 3, life: 1.2 });
     });
   }
