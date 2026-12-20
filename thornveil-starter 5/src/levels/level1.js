@@ -7,12 +7,8 @@ export default {
   title: 'The Thornbound Ruins',
   subtitle: 'Forgotten corridors, broken stairs and rose-swallowed arches.',
   worldWidth: 4800,
-  background: { image: IMG.arches, mode: 'tile', par: 0.12, tint: 'rgba(20,25,29,.30)' },
-  setPieces: [
-    { image: IMG.ruinedArch, x: 260, y: 40, size: 560, par: 0.62, alpha: 0.9 },
-    { image: IMG.ruinedArch, x: 1500, y: 40, size: 560, par: 0.62, alpha: 0.9 },
-    { image: IMG.ruinedArch, x: 2700, y: 40, size: 560, par: 0.62, alpha: 0.9 },
-  ],
+  background: { image: IMG.ruinedArch, mode: 'pan', anchorY: 0.5, tint: 'rgba(20,25,29,.30)' },
+  setPieces: [],
   theme: { top: '#858789', mid: '#51494A', low: '#343B40', deep: '#20272B', edge: 'rgba(177,168,163,.48)' },
   spawn: { x: 90, y: 480 },
   platforms: [
