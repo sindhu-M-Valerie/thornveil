@@ -133,12 +133,17 @@ export default function App() {
         <p className="prototype-label">REALM {realm.numeral} · {realm.title.toUpperCase()}</p>
         {touch && <div className="touch-controls">
           <div className="touch-left">
-            <button className="touch-btn" aria-label="Move left" {...hold('a')}>◀</button>
-            <button className="touch-btn" aria-label="Move right" {...hold('d')}>▶</button>
+            <button className="touch-btn" aria-label="Move left" {...hold('a')}>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7" /></svg>
+            </button>
+            <button className="touch-btn" aria-label="Move right" {...hold('d')}>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg>
+            </button>
           </div>
           <div className="touch-right">
-            <button className="touch-btn touch-ok" aria-label="Continue" onPointerDown={e => { e.preventDefault(); audio.unlock(); engineRef.current?.tap(); }}>OK</button>
-            <button className="touch-btn touch-jump" aria-label="Jump" {...hold('w')}>JUMP</button>
+            <button className="touch-btn touch-jump" aria-label="Jump" {...hold('w')}>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 11 6-6 6 6" /><path d="m6 18 6-6 6 6" /></svg>
+            </button>
           </div>
         </div>}
       </div>

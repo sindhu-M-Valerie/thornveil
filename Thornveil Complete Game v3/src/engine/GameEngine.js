@@ -111,6 +111,7 @@ export class GameEngine {
   }
 
   loadLevel(index, { x } = {}) {
+    if (index >= 2 && !this.abilities.doubleJump) { this.abilities.doubleJump = true; this.blessingFollows = true; }
     this.levelIndex = index;
     this.level = LEVELS[index];
     this.platforms = this.level.platforms;
@@ -156,6 +157,7 @@ export class GameEngine {
     this.vineLive = new Set();
     this.boss = this.level.boss ? { state: 'idle', t: 0, left: this.level.boss.duration, attacks: [], next: 1.4, n: 0 } : null;
     if (this.audio) this.audio.setBoss(false);
+    if (this.blessingFollows) { this.blessingFollows = false; this.say("THE FAIRY'S BLESSING", 'Jump, then jump again in the air', 6); }
   }
 
   resetGame() {
@@ -222,6 +224,8 @@ export class GameEngine {
   // touch buttons feed the same key handlers the keyboard uses
   virtualKey(key, down) {
     // every touch is a brand-new press, even if the last release was missed (this is what makes the quick second tap of a double jump count)
+    // the JUMP button also means "continue" whenever a story page, a dialogue or a result card is showing
+    if (down && key === 'w' && this.state !== 'playing' && this.state !== 'dying') { this.tap(); return; }
     if (down) { this.keys.delete(key); this.keyDown({ key, preventDefault() {} }); } else this.keyUp({ key });
   }
 
@@ -502,7 +506,7 @@ export class GameEngine {
     });
 
     const npc = this.level.npc;
-    if (npc && !this.npcDone.has(this.level.id) && Math.abs(cx - npc.x) < 140 && p.grounded) {
+    if (npc && !this.npcDone.has(this.level.id) && Math.abs(cx - npc.x) < 170) {
       this.dialogueLine = 0;
       p.vx = 0;
       this.setState('dialogue');
