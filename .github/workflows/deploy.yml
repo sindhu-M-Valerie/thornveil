@@ -22,19 +22,18 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Use the newest uploaded files
+      - name: Find the game folder (the one with package.json)
         run: |
-          if [ -d src ]; then cp -r src/. "Thornveil Complete Game/src/"; fi
-          if [ -d public ]; then cp -r public/. "Thornveil Complete Game/public/"; fi
-          rm -f "Thornveil Complete Game/src/engine/GameEngine (1).js" "Thornveil Complete Game/src/App (9).jsx"
+          PKG=$(find . -name package.json -not -path "*/node_modules/*" | awk '{print length, $0}' | sort -n | head -1 | cut -d' ' -f2-)
+          echo "APP_DIR=$(dirname "$PKG")" >> "$GITHUB_ENV"
       - name: Install and build
-        working-directory: "Thornveil Complete Game"
+        working-directory: ${{ env.APP_DIR }}
         run: |
           npm ci
           npm run build
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: "Thornveil Complete Game/dist"
+          path: ${{ env.APP_DIR }}/dist
 
   deploy:
     needs: build
