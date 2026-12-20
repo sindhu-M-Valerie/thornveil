@@ -1,0 +1,284 @@
+:root {
+  font-family: Cinzel, Georgia, 'Times New Roman', serif;
+  color: #B1A8A3;
+  background: #20272B;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --slate: #343B40;
+  --charcoal: #20272B;
+  --weathered: #51494A;
+  --burgundy: #57252F;
+  --rose: #702F3A;
+  --foliage: #292F2D;
+  --mist: #858789;
+  --moonlight: #B1A8A3;
+}
+
+* { box-sizing: border-box; }
+html, body, #root { width: 100%; min-width: 320px; min-height: 100%; margin: 0; }
+body { min-height: 100vh; min-height: 100dvh; overflow: hidden; background: var(--charcoal); overscroll-behavior: none; touch-action: manipulation; -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+button { font: inherit; }
+.app-shell { width: 100%; min-height: 100vh; background: var(--charcoal); }
+
+.title-screen {
+  min-height: 100vh; min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #15191b;
+}
+
+.title-art {
+  position: relative;
+  width: min(100vw, 177.7778vh); width: min(100vw, 177.7778dvh);
+  aspect-ratio: 1671 / 941;
+  background: url('/assets/home%20page.png') center / 100% 100% no-repeat;
+  box-shadow: 0 0 80px #000;
+}
+
+.title-ui { position: absolute; inset: 0; }
+/* Clickable areas laid over the buttons painted into home page.png.
+   Positions are % of the 1671 x 941 image (--l/--t = left/top, --w/--h = size), so they scale with it.
+   On hover/focus a brightened copy of the painted button lifts and glows; on press it sinks. */
+.main-menu { position: absolute; inset: 0; }
+.hotspot {
+  position: absolute;
+  left: calc(var(--l) * 1%); top: calc(var(--t) * 1%);
+  width: calc(var(--w) * 1%); height: calc(var(--h) * 1%);
+  padding: 0; border: 0; background: transparent; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  outline: 0;
+}
+.hotspot span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.hotspot::before, .hotspot::after { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .16s, transform .16s, filter .16s; }
+/* soft halo behind the lifted button */
+.hotspot::after {
+  inset: -18% -10%;
+  background: radial-gradient(closest-side, rgba(255,214,206,.42), rgba(255,170,160,.16) 55%, transparent 100%);
+  mix-blend-mode: screen;
+}
+/* brightened copy of exactly this part of the artwork */
+.hotspot::before {
+  background-image: url('/assets/home%20page.png');
+  background-repeat: no-repeat;
+  background-size: calc(10000% / var(--w)) calc(10000% / var(--h));
+  background-position: calc(var(--l) * 100% / (100 - var(--w))) calc(var(--t) * 100% / (100 - var(--h)));
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 11%, #000 89%, transparent), linear-gradient(0deg, transparent, #000 13%, #000 87%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent, #000 11%, #000 89%, transparent), linear-gradient(0deg, transparent, #000 13%, #000 87%, transparent);
+  mask-composite: intersect;
+  filter: brightness(1.3) contrast(1.06) saturate(1.25);
+  z-index: 1;
+}
+.hotspot:hover::before, .hotspot:focus-visible::before { opacity: 1; transform: translateY(-2px) scale(1.035); }
+.hotspot:hover::after,  .hotspot:focus-visible::after  { opacity: 1; }
+.hotspot:active::before { opacity: 1; transform: translateY(1px) scale(.985); filter: brightness(1.05) contrast(1.1); }
+.hotspot:active::after  { opacity: .5; }
+.hs-play     { --l: 38.45; --t: 47.4; --w: 28.0; --h: 12.0; }
+.hs-story    { --l: 41.95; --t: 57.4; --w: 21.5; --h: 8.8; }
+.hs-settings { --l: 41.95; --t: 65.2; --w: 21.5; --h: 8.8; }
+.hs-credits  { --l: 41.95; --t: 72.9; --w: 21.5; --h: 8.8; }
+
+.menu-button {
+  min-height: 44px;
+  border: 1px solid rgba(177,168,163,.7);
+  color: #D8D0CC;
+  background: rgba(32,39,43,.83);
+  cursor: pointer;
+  font-size: 18px;
+  letter-spacing: .04em;
+  box-shadow: 0 8px 22px #0005;
+  transition: .18s;
+}
+
+.menu-button.primary { background: rgba(87,37,47,.96); border-color: #B1A8A3; }
+.menu-button.primary:hover { background: #702F3A; }
+
+.eyebrow {
+  margin: 0 0 12px;
+  color: #B1A8A3;
+  font: 600 10px/1.5 Cinzel, Georgia, serif;
+  letter-spacing: .28em;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: #0c1012c9;
+}
+
+.modal {
+  position: relative;
+  width: min(540px,100%);
+  padding: 40px;
+  border: 1px solid #858789;
+  background: linear-gradient(145deg,#343B40,#20272B);
+  box-shadow: 0 20px 80px #000;
+}
+
+.modal h2 { margin: 0 0 16px; font-size: 30px; font-weight: 500; }
+.modal p:not(.eyebrow) { color: #c0b8b3; line-height: 1.65; }
+.close {
+  position: absolute;
+  right: 14px;
+  top: 8px;
+  border: 0;
+  background: none;
+  color: #B1A8A3;
+  font-size: 30px;
+  cursor: pointer;
+}
+.modal-action { width: 100%; margin-top: 12px; }
+.realm-row { display: flex; gap: 16px; padding: 12px 0; border-top: 1px solid #85878966; }
+.realm-row>span { color: #702F3A; font-size: 24px; }
+.realm-row h3 { margin: 0 0 4px; font-size: 17px; font-weight: 500; }
+.realm-row p { margin: 0; font-size: 13px; }
+
+.game-screen { position: relative; height: 100vh; height: 100dvh; display: flex; flex-direction: column; background: #20272B; }
+.game-hud {
+  min-height: 84px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 14px clamp(18px,4vw,52px);
+  border-bottom: 1px solid #85878948;
+  background: #20272B;
+}
+.game-hud .eyebrow { margin-bottom: 4px; }
+.game-hud h2 { margin: 0; color: #D1C8C2; font-size: 22px; font-weight: 500; }
+.hud-right { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.hud-right span { color: #858789; font: 10px Cinzel, Georgia, serif; letter-spacing: .1em; }
+.hud-right button { padding: 9px 14px; border: 1px solid #858789; color: #B1A8A3; background: transparent; cursor: pointer; }
+.hud-right button:hover { background: #343B40; }
+.canvas-wrap { position: relative; flex: 1; min-height: 0; overflow: hidden; }
+canvas { filter: saturate(1.2) brightness(1.1) contrast(1.04); display: block; position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; -webkit-user-select: none; user-select: none; }
+.prototype-label {
+  position: absolute;
+  bottom: 12px;
+  left: 16px;
+  margin: 0;
+  color: #B1A8A3;
+  font: 9px Cinzel, Georgia, serif;
+  letter-spacing: .1em;
+  pointer-events: none;
+  text-shadow: 0 1px 4px #000;
+}
+
+@media (max-width:720px) {
+  .game-hud { align-items: flex-start; flex-direction: column; }
+  .hud-right { gap: 10px; }
+}
+
+/* on-screen controls for phones and tablets */
+.touch-controls {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 0 calc(18px + env(safe-area-inset-right, 0px)) calc(18px + env(safe-area-inset-bottom, 0px)) calc(18px + env(safe-area-inset-left, 0px));
+  pointer-events: none;
+  z-index: 3;
+}
+.touch-left, .touch-right { display: flex; gap: 14px; align-items: flex-end; }
+.touch-btn {
+  pointer-events: auto;
+  width: 78px; height: 78px;
+  border-radius: 50%;
+  border: 1px solid rgba(223,211,203,.55);
+  background: rgba(32,39,43,.55);
+  color: #E7D8D2;
+  font: 600 22px Cinzel, Georgia, serif;
+  letter-spacing: .04em;
+  backdrop-filter: blur(3px);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.touch-btn, .touch-controls, .rotate-hint { touch-action: none; }
+.touch-btn:active { background: rgba(112,47,58,.8); }
+.touch-jump { width: 96px; height: 96px; font-size: 16px; background: rgba(87,37,47,.6); }
+.touch-ok { width: 58px; height: 58px; font-size: 14px; margin-bottom: 8px; }
+
+@media (max-width: 900px) {
+  .hud-right span { display: none; }
+  .game-hud { min-height: 64px; height: 64px; flex-direction: row; align-items: center; padding-top: 6px; padding-bottom: 6px; }
+  .game-hud .eyebrow { display: none; }
+  .game-hud h2 { font-size: 16px; }
+  .hud-right { flex-wrap: nowrap; gap: 8px; }
+  .hud-right button { padding: 6px 9px; font-size: 12px; white-space: nowrap; }
+}
+
+
+/* ---------- phones: short landscape screens ---------- */
+.rotate-hint { display: none; }
+.fs-btn { display: none; }
+@media (max-height: 520px) {
+  /* the header floats over the game so the playfield gets the whole screen */
+  .game-hud {
+    position: absolute; z-index: 4; top: 6px; right: calc(8px + env(safe-area-inset-right, 0px)); left: auto;
+    min-height: 0; height: auto; padding: 0; border: 0; background: none; gap: 0;
+  }
+  .game-hud > div:first-child { display: none; }
+  .hud-right button { padding: 5px 9px; font-size: 11px; background: rgba(32,39,43,.62); border-color: rgba(177,168,163,.5); }
+  .fs-btn { display: inline-block; }
+  .prototype-label { display: none; }
+  .touch-btn { width: min(70px, 19vh); height: min(70px, 19vh); font-size: 18px; background: rgba(32,39,43,.42); border-color: rgba(223,211,203,.4); }
+  .touch-jump { width: min(88px, 24vh); height: min(88px, 24vh); background: rgba(87,37,47,.5); }
+  .touch-ok { width: min(50px, 14vh); height: min(50px, 14vh); font-size: 12px; margin-bottom: 6px; }
+  .touch-controls { padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
+  .touch-left, .touch-right { gap: 10px; }
+  /* title screen menus and popups must fit a short screen */
+  .modal-backdrop { padding: 8px; }
+  .modal { padding: 18px 22px; max-height: calc(100dvh - 16px); overflow-y: auto; }
+  .modal h2 { font-size: 22px; margin-bottom: 8px; }
+  .modal p:not(.eyebrow) { line-height: 1.45; font-size: 14px; margin: 8px 0; }
+  .modal-action { margin-top: 8px; padding: 9px 12px; }
+}
+
+/* ---------- phones held upright: ask for landscape ---------- */
+@media (orientation: portrait) and (pointer: coarse) {
+  .rotate-hint {
+    position: fixed; inset: 0; z-index: 20; display: grid; place-content: center; justify-items: center; gap: 14px;
+    padding: 24px; text-align: center; background: rgba(12,16,18,.96); color: #D1C8C2;
+  }
+  .rotate-hint .rot-icon { font-size: 64px; display: inline-block; animation: rot 2.4s ease-in-out infinite; }
+  .rotate-hint h3 { margin: 0; font: 500 24px Cinzel, Georgia, serif; }
+  .rotate-hint p { margin: 0; max-width: 300px; color: #A9A09B; line-height: 1.5; font-size: 15px; }
+  .rotate-hint button { margin-top: 6px; padding: 10px 18px; border: 1px solid #858789; background: transparent; color: #D1C8C2; font-size: 15px; }
+}
+@keyframes rot { 0%, 15% { transform: rotate(0); } 55%, 100% { transform: rotate(-90deg); } }
+@media (max-width: 900px) {
+  .modal { padding: 24px 22px; }
+}
+.touch-btn, .hud-right button { -webkit-user-select: none; user-select: none; }
+
+
+/* ---------- touch controls: slim gothic rings that stay out of the way ---------- */
+.touch-controls { padding: 0 calc(14px + env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) calc(14px + env(safe-area-inset-left, 0px)); }
+.touch-left, .touch-right { gap: 10px; }
+.touch-btn {
+  width: clamp(48px, 15vh, 64px); height: clamp(48px, 15vh, 64px);
+  display: grid; place-items: center; padding: 0;
+  border: 1.5px solid rgba(217,165,173,.42);
+  background: radial-gradient(circle at 50% 38%, rgba(60,30,38,.34), rgba(14,18,21,.34));
+  box-shadow: inset 0 0 0 3px rgba(14,18,21,.22), 0 2px 10px rgba(0,0,0,.25);
+  backdrop-filter: none; -webkit-backdrop-filter: none;
+  opacity: .62; transition: opacity .12s, transform .08s, background .12s;
+}
+.touch-btn svg { width: 46%; height: 46%; fill: none; stroke: #E3B7BF; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.touch-btn, .touch-controls, .rotate-hint { touch-action: none; }
+.touch-btn:active { opacity: 1; transform: scale(.93); background: radial-gradient(circle at 50% 38%, rgba(150,52,70,.62), rgba(60,20,28,.55)); }
+.touch-jump { width: clamp(56px, 18vh, 74px); height: clamp(56px, 18vh, 74px); border-color: rgba(224,69,92,.55); background: radial-gradient(circle at 50% 38%, rgba(120,36,52,.42), rgba(40,14,20,.38)); }
+.touch-jump svg { width: 52%; height: 52%; }
+
+/* one castle lettering everywhere */
+body, button, input, h1, h2, h3, p { font-family: Cinzel, Georgia, 'Times New Roman', serif; }
+h1, h2, h3, .eyebrow, .menu-button, .hotspot { letter-spacing: .06em; }
+em, i { font-style: italic; }
