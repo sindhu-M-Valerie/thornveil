@@ -141,4 +141,4 @@ THORNVEIL is being developed incrementally, beginning with its visual identity, 
 
 **Welcome to THORNVEIL.**
 
-![THORNVEIL title screen](thornveil-starter/public/assets/backgrounds/title-screen.webp)
+<img width="1671" height="941" alt="home page" src="https://github.com/user-attachments/assets/7d88b97d-dd92-4dcd-97cb-1142a5d6e0bd" />
