@@ -1,4 +1,3 @@
-# thornveil
 
 # THORNVEIL
 ### A Gothic Fantasy Adventure
