@@ -59,15 +59,15 @@ export class GameEngine {
     this.collected = new Set();
     this.state = 'playing';
     this.levelReference = new Image();
-    this.levelReference.src = '/assets/reference/levels/level-1-thorn-arch.webp';
+    this.levelReference..src = import.meta.env.BASE_URL + 'assets/;
     this.realmBackground = new Image();
-    this.realmBackground.src = '/assets/RX2cmBmN0K8ByroHJDNcqg8ClTOr8V_jGDd-J4UFPWD6aZ00lZCd0xbOVyE7DojuXWWIyMgmngwrDFuXRpVC4EncI0wLy4tVX57BGaWhiscW2lenDoFZ9M_9611hWygFhIK9-L02b-75aVAIMQ4KMbrkWIkDkXoXDdsprH21_SDN-VSSwEjBfsFZJvy8B4vE.jpeg';
+    this.realmBackground..src = import.meta.env.BASE_URL + 'assets/;
     this.fairyReference = new Image();
-    this.fairyReference.src = '/assets/reference/characters/fairy-concept.webp';
+    this.fairyReference..src = import.meta.env.BASE_URL + 'assets/;
     this.fairySide = new Image();
-    this.fairySide.src = '/assets/characters/fairy-side-placeholder.svg';
+    this.fairySide..src = import.meta.env.BASE_URL + 'assets/;
     this.roseSprite = new Image();
-    this.roseSprite.src = '/assets/effects/falling-rose.svg';
+    this.roseSprite.src = import.meta.env.BASE_URL + 'assets/;
     this.petals = Array.from({ length: 56 }, (_, i) => ({
       x: (i * 97) % WORLD_WIDTH,
       y: (i * 53) % 540,
