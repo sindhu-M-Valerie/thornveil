@@ -37,17 +37,29 @@ button { font: inherit; }
 }
 
 .title-ui { position: absolute; inset: 0; }
-.main-menu {
+/* Invisible click areas laid exactly over the buttons painted into home page.png
+   (positions are % of the 1671 x 941 image, so they scale with it). */
+.main-menu { position: absolute; inset: 0; }
+.hotspot {
   position: absolute;
-  left: 50.35%;
-  top: 49.7%;
-  width: 21%;
-  height: 34%;
-  display: grid;
-  grid-template-rows: repeat(4, 1fr);
-  gap: 1.2%;
-  transform: translateX(-50%);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: box-shadow .18s, background .18s;
 }
+.hotspot span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.hotspot:hover,
+.hotspot:focus-visible {
+  background: rgba(223,211,203,.10);
+  box-shadow: 0 0 22px rgba(223,211,203,.38), inset 0 0 14px rgba(223,211,203,.16);
+  outline: 0;
+}
+.hs-play     { left: 41.2%; top: 48.4%; width: 22.5%; height: 9.6%; }
+.hs-story    { left: 44.2%; top: 58.4%; width: 17.0%; height: 6.6%; }
+.hs-settings { left: 44.2%; top: 66.2%; width: 17.0%; height: 6.6%; }
+.hs-credits  { left: 44.2%; top: 73.9%; width: 17.0%; height: 6.6%; }
 
 .menu-button {
   min-height: 44px;
@@ -59,26 +71,6 @@ button { font: inherit; }
   letter-spacing: .04em;
   box-shadow: 0 8px 22px #0005;
   transition: .18s;
-}
-
-.title-art .main-menu .menu-button {
-  min-height: 0;
-  border: 1px solid rgba(177,168,163,.72);
-  border-radius: 2px;
-  color: #E0D8D2;
-  background: rgba(32,39,43,.88);
-  box-shadow: 0 4px 14px rgba(0,0,0,.55);
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: clamp(10px, 1.15vw, 18px);
-  outline: 0;
-}
-
-.title-art .main-menu .menu-button:hover,
-.title-art .main-menu .menu-button:focus-visible {
-  background: #57252F;
-  box-shadow: 0 0 18px rgba(177,168,163,.28);
-  outline: 1px solid rgba(223,211,203,.55);
-  outline-offset: 2px;
 }
 
 .menu-button.primary { background: rgba(87,37,47,.96); border-color: #B1A8A3; }
