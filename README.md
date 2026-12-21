@@ -192,7 +192,7 @@ See [docs/DEVELOPMENT_ROADMAP.md](docs/DEVELOPMENT_ROADMAP.md).
 ---
 * A kingdom forgotten. A world reclaimed by thorns. A guardian waiting to awaken.*
   
-<img width="1671" height="941" alt="home page" src="https://github.com/user-attachments/assets/a51945d2-0d35-427b-bf50-44e701e99177" />
+<img width="1232" height="928" alt="COPMUPzRauQ7W_ckSuzu9tUcUbtrm1X1bJYwOWuvU5Zoi7KmXmeHEXR2IAD-bBp8uCTtOSJ1Ig3XgiAn7DPsaqRnS07TCn0TKHkt3hUrNLnGrYgeQBmJi20JnKebORu_ium-DzA6jfX--VN_50B7WambybuvBBYYlXpYZlTOff-SOVNMcal3xCIaEpWFEzWY" src="https://github.com/user-attachments/assets/d42ee9dd-5e00-441c-9504-acf23c67ce1e" />
 
 
 ## Copyright and licence
