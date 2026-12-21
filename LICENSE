@@ -1,0 +1,32 @@
+THORNVEIL
+Copyright (c) 2026 Sindhu. All rights reserved.
+
+This repository and the game it builds (the "Work") are made public so that
+people can view the code and play the game. No licence is granted beyond that.
+
+You MAY:
+  - play the game in your browser;
+  - read the source code for personal, educational or evaluation purposes
+    (for example, to review the author's work as part of a hiring process);
+  - link to the game.
+
+You MAY NOT, without prior written permission from the copyright holder:
+  - copy, modify, merge, publish, distribute, sublicense or sell the Work or
+    any substantial part of it (code, story, dialogue, level design, art
+    direction, audio or other assets);
+  - host your own copy of the game, or release a derivative of it;
+  - use the name THORNVEIL, or confusingly similar names or logos, for any
+    product or service;
+  - use the Work to train machine-learning models.
+
+Some images and other third-party material may belong to their respective
+owners and are used or credited as noted in the project. Third-party
+software dependencies (such as React, Vite and the Cinzel typeface) remain
+under their own open-source licences.
+
+THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES OR
+OTHER LIABILITY ARISING FROM THE USE OF THE WORK.
+
+For permission requests, contact the author through the GitHub profile
+sindhu-M-Valerie.
