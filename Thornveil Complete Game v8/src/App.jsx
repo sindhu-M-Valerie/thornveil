@@ -150,7 +150,7 @@ export default function App() {
           </>}
           {panel === 'story' && <><p className="eyebrow">THE OLD KINGDOM</p><h2>A kingdom reclaimed by thorns</h2><p>Thornveil was a kingdom of light, until the moon cracked and the roses rose up to claim what was left. Its pieces lie scattered through three realms.</p><p>Gather the moon fragments, find the blood roses that hide off the beaten path, and carry the old magic toward the Hollow Cathedral, where something ancient sleeps.</p></>}
           {panel === 'settings' && <><p className="eyebrow">GAME OPTIONS</p><h2>Settings</h2><p>Move with A / D or the Left / Right arrows. Jump with Space, W or Up. Once the mourning fairy has blessed you, jump again in mid-air to leap twice.</p><p>Press M at any time to mute or unmute the sound. On a phone or tablet, use the on-screen buttons.</p><button className="menu-button modal-action" onClick={toggleSound}>Sound: {muted ? 'off' : 'on'}</button></>}
-          {panel === 'credits' && <><p className="eyebrow">A WORLD IN THE MAKING</p><h2>THORNVEIL</h2><p>An independent gothic fantasy game project. Built with React, Vite and HTML Canvas. All sound is generated live in your browser.</p></>}
+          {panel === 'credits' && <><p className="eyebrow">A WORLD IN THE MAKING</p><h2>THORNVEIL</h2><p>An independent gothic fantasy game project. Built with React, Vite and HTML Canvas. All sound is generated live in your browser.</p><p>© 2026 Sindhu. All rights reserved. THORNVEIL™ and its story, art direction and code may not be copied or reused without written permission.</p></>}
           {panel !== 'continue' && <button className="menu-button primary modal-action" onClick={() => setPanel('')}>Return</button>}
         </section>
       </div>}
