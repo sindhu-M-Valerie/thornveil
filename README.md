@@ -3,7 +3,7 @@
 
 *A forgotten kingdom. Three haunted realms. A moon that cracked, and a secret buried beneath the thorns.*
 
-**[▶ Play it in your browser](https://sindhu-m-valerie.github.io/thornveil/)** · desktop or phone (landscape) · free · no install
+**[▶ Play it in your browser](https://sindhu-m-valerie.github.io/thornveil/)** · desktop or phone  · free · no install
 
 ## About
 THORNVEIL is a 2D side-scrolling gothic fantasy platform adventure set in an abandoned medieval kingdom swallowed by ancient magic. Explore forgotten dungeons, a mysterious fairy garden and a ruined cathedral. Discover relics, encounter gothic fairies and uncover the secret of the ancient guardian.
