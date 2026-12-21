@@ -1,6 +1,6 @@
 
 # THORNVEIL
-### A Gothic Fantasy Adventure
+### A Gothic whimsical Adventure
 
 *A forgotten kingdom. Three enchanted realms. A secret buried beneath the thorns.*
 
